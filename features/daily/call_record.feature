@@ -299,3 +299,30 @@ Feature: Call Record
       | destination_name |
       | User Anderson    |
     Then "User Anderson" has 2 call recordings from incoming call "5551231234"
+
+  Scenario: Attended transfer of an incoming call records the new user
+    Given there are telephony users with infos:
+      | firstname | lastname | exten | context | with_phone | call_record_incoming_external_enabled | call_record_incoming_internal_enabled | call_record_outgoing_internal_enabled |
+      | User      | Lewis    | 1800  | default | yes        | yes                                   | no                                    | yes                                   |
+      | User      | Walker   | 1801  | default | yes        | yes                                   | yes                                   | no                                    |
+    Given there is an incall "1800@from-extern" to the user "User Lewis"
+    When incoming call received from "5551231234" to "1800@from-extern"
+    Given I listen on the bus for "call_log_created" messages
+    When "User Lewis" answers
+    Then "User Lewis" call recording status is "active"
+    When "User Lewis" puts their call on hold
+    When "User Lewis" calls "1801"
+    Then "User Walker" is ringing
+    When "User Walker" answers
+    When I wait 1 seconds for the call processing
+    When "User Lewis" transfers their held call to their current call
+    Then "User Lewis" is hung up
+    Then "5551231234" is talking
+    Then "User Walker" call recording status is "active"
+    When I wait 2 seconds for the call processing
+    When "5551231234" hangs up
+    Then I receive a "call_log_created" event with data:
+      | destination_name |
+      | User Lewis       |
+    Then the last call log has 3 recordings
+    Then the last recording of the last call log starts when the others end

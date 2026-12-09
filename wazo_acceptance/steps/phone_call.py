@@ -132,6 +132,12 @@ def step_user_resumes_call(context, tracking_id):
     phone.resume()
 
 
+@step('"{tracking_id}" transfers their held call to their current call')
+def step_user_transfers_held_call_to_current_call(context, tracking_id):
+    phone = context.phone_register.get_phone(tracking_id)
+    phone.attended_transfer()
+
+
 @step('"{tracking_id}" sends DTMF "{digit}"')
 def step_user_sends_dtmf(context, tracking_id, digit):
     phone = context.phone_register.get_phone(tracking_id)
