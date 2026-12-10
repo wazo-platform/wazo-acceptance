@@ -1,8 +1,17 @@
 # Copyright 2013-2026 The Wazo Authors  (see the AUTHORS file)
 # SPDX-License-Identifier: GPL-3.0-or-later
 
+from datetime import datetime, timedelta
+
 from behave import then
-from hamcrest import all_of, assert_that, greater_than, has_entries, less_than
+from hamcrest import (
+    all_of,
+    assert_that,
+    greater_than,
+    has_entries,
+    has_length,
+    less_than,
+)
 from wazo_test_helpers import until
 
 
@@ -48,3 +57,29 @@ def then_the_last_call_log_has_participants(context):
         assert_that(cdr['items'][0], has_entries(expected))
 
     until.assert_(_assert, tries=5)
+
+
+def _last_call_log_recordings(context):
+    cdr = context.call_logd_client.cdr.list(direction='desc', limit=1, recurse=True)
+    return cdr['items'][0]['recordings']
+
+
+@then('the last call log has {count} recordings')
+def then_the_last_call_log_has_n_recordings(context, count):
+    def _assert():
+        assert_that(_last_call_log_recordings(context), has_length(int(count)))
+
+    until.assert_(_assert, tries=5)
+
+
+@then('the last recording of the last call log starts when the others end')
+def then_the_last_recording_of_the_last_call_log_starts_when_the_others_end(context):
+    recordings = sorted(
+        _last_call_log_recordings(context),
+        key=lambda recording: datetime.fromisoformat(recording['start_time']),
+    )
+    *others, last = recordings
+    last_start = datetime.fromisoformat(last['start_time'])
+    for recording in others:
+        end = datetime.fromisoformat(recording['end_time'])
+        assert_that(last_start, close_to(end, timedelta(seconds=1)))

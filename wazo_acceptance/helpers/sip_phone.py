@@ -1,4 +1,4 @@
-# Copyright 2015-2025 The Wazo Authors  (see the AUTHORS file)
+# Copyright 2015-2026 The Wazo Authors  (see the AUTHORS file)
 # SPDX-License-Identifier: GPL-3.0-or-later
 
 import datetime
@@ -71,6 +71,9 @@ class SIPPhone:
                 return
         if exception:
             raise exception
+
+    def attended_transfer(self):
+        self._session.attended_transfer()
 
     def call(self, exten):
         self._session.call(exten)
