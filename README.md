@@ -1,3 +1,7 @@
+# DO NOT MERGE
+
+Throwaway PR to test https://github.com/wazo-platform/wazo-asterisk-config/pull/90
+
 # wazo-acceptance
 
 wazo-acceptance is a testing framework for running automated tests on Wazo Platform.
