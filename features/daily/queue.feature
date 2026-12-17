@@ -1,10 +1,10 @@
 Feature: Queues
 
-  Scenario: Add a logged agent to a new queue and answer a call
+  Scenario: Add a logged-in agent to a new queue and answer a call
     Given there are telephony users with infos:
       | firstname | lastname | exten | context | agent_number |
       | John      | Doe      | 1102  | default | 1102         |
-    When I log agent "1102" from phone
+    When I log in agent "1102" from the phone
     When I create the following queues:
       | name   | label   | exten | context | agents |
       | queue2 | Queue 2 | 3102  | default | 1102   |

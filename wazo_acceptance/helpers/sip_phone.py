@@ -122,8 +122,7 @@ class SIPPhone:
     def is_holding(self, context):
         response = context.amid_client.action('DeviceStateList')
         device_name = f'PJSIP/{self._name}'
-        return any(device.get('Device') == device_name and device.get('State') == 'ONHOLD'
-                   for device in response)
+        return any(device.get('Device') == device_name and device.get('State') == 'ONHOLD' for device in response)
 
     @property
     def sip_username(self):

@@ -24,7 +24,9 @@ def given_there_are_switchboards_with_infos(context):
                 fallbacks_body['noanswer_destination']['cause'] = 'normal'
             else:
                 raise NotImplementedError(f'Destination not implemented: {type_}')
-            context.confd_client.switchboards(switchboard).update_fallbacks(fallbacks_body)
+            context.confd_client.switchboards(switchboard).update_fallbacks(
+                fallbacks_body,
+            )
 
 
 @then('switchboard "{name}" has "{caller_name}" in queued calls')
@@ -78,7 +80,7 @@ def when_user_answers_held_call_from_switchboard(context, firstname, lastname, c
     with context.helpers.utils.set_token(context.calld_client, token):
         context.calld_client.switchboards.answer_held_call_from_user(
             switchboard['uuid'],
-            call['id']
+            call['id'],
         )
 
     # NOTE(fblackburn): Ideally, the phone will support auto answer headers

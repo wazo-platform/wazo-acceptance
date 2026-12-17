@@ -1,4 +1,4 @@
-# Copyright 2013-2023 The Wazo Authors  (see the AUTHORS file)
+# Copyright 2013-2026 The Wazo Authors  (see the AUTHORS file)
 # SPDX-License-Identifier: GPL-3.0-or-later
 
 
@@ -41,7 +41,11 @@ class Context:
         context = self._find_by(label=label)
         ranges = [{'start': str(range_start), 'end': str(range_end)}]
         if not context:
-            context = {'label': label, 'type': 'internal', 'conference_room_ranges': ranges}
+            context = {
+                'label': label,
+                'type': 'internal',
+                'conference_room_ranges': ranges,
+            }
             self._confd_client.contexts.create(context)
         else:
             context['conference_room_ranges'] = ranges
@@ -49,7 +53,13 @@ class Context:
 
     def update_contextnumbers_incall(self, label, range_start, range_end, did_length):
         context = self._find_by(label=label)
-        ranges = [{'start': str(range_start), 'end': str(range_end), 'did_length': did_length}]
+        ranges = [
+            {
+                'start': str(range_start),
+                'end': str(range_end),
+                'did_length': did_length,
+            },
+        ]
         if not context:
             context = {'label': label, 'type': 'incall', 'incall_ranges': ranges}
             self._confd_client.contexts.create(context)
@@ -64,7 +74,9 @@ class Context:
             context_data = {'label': 'to-extern', 'type': 'outcall'}
             context = self._confd_client.contexts.create(context_data)
 
-        self._confd_client.contexts(internal_context).update_contexts([{'id': context['id']}])
+        self._confd_client.contexts(internal_context).update_contexts(
+            [{'id': context['id']}],
+        )
 
     def _find_by(self, **kwargs):
         contexts = self._confd_client.contexts.list(recurse=True, **kwargs)['items']

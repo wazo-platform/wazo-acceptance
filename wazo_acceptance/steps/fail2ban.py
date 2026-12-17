@@ -51,7 +51,10 @@ def given_the_fail2ban_jails_are_overridden_with(context):
         jails.append(jail)
         lines = [f'[{jail}]'] + [f'{key} = {value}' for key, value in options.items()]
         sections.append('\n'.join(lines))
-    context.remote_sysutils.write_content_file(_JAIL_OVERRIDE_FILE, '\n\n'.join(sections) + '\n')
+    context.remote_sysutils.write_content_file(
+        _JAIL_OVERRIDE_FILE,
+        '\n\n'.join(sections) + '\n',
+    )
     context.remote_sysutils.send_command(['fail2ban-client', 'reload'])
 
     def remove_override():
@@ -60,7 +63,9 @@ def given_the_fail2ban_jails_are_overridden_with(context):
         context.remote_sysutils.send_command(['truncate', '-s0', _PROVD_FAIL2BAN_LOG])
         context.remote_sysutils.send_command(['rm', '-f', _JAIL_OVERRIDE_FILE])
         for jail in jails:
-            context.remote_sysutils.send_command(['fail2ban-client', 'reload', '--restart', jail])
+            context.remote_sysutils.send_command(
+                ['fail2ban-client', 'reload', '--restart', jail],
+            )
 
     context.add_cleanup(remove_override)
 
@@ -72,7 +77,9 @@ def then_the_provisioning_server_refuses_my_connections(context):
         if not _provisioning_server_is_reachable(context):
             return
         time.sleep(1)
-    raise AssertionError('the provisioning server still accepts connections: IP not banned')
+    raise AssertionError(
+        'the provisioning server still accepts connections: IP not banned',
+    )
 
 
 @when('I wait until the provisioning server accepts my connections')
@@ -81,12 +88,16 @@ def when_i_wait_until_the_provisioning_server_accepts_my_connections(context):
         if _provisioning_server_is_reachable(context):
             return
         time.sleep(1)
-    raise AssertionError('the provisioning server still refuses connections: IP still banned')
+    raise AssertionError(
+        'the provisioning server still refuses connections: IP still banned',
+    )
 
 
 @then('fail2ban banned an IP address in jail "{jail}"')
 def then_fail2ban_banned_an_ip_address_in_jail(context, jail):
-    output = context.ssh_client.out_call(['grep', '-F', f"'[{jail}] Ban '", '/var/log/fail2ban.log'])
+    output = context.ssh_client.out_call(
+        ['grep', '-F', f"'[{jail}] Ban '", '/var/log/fail2ban.log'],
+    )
     assert output.strip(), f'no ban found for jail {jail} in /var/log/fail2ban.log'
 
 

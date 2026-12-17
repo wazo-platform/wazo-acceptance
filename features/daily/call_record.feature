@@ -113,7 +113,7 @@ Feature: Call Record
       | User      | Lee      | yes                                   | 1800  | default | yes        |              |
       | User      | 801      | no                                    | 1801  | default | yes        |              |
       | User      | 802      | yes                                   | 1802  | default | yes        | 1234         |
-    Given agent "1234" is logged
+    Given agent "1234" is logged in
     Given there are queues with infos:
       | name     | exten | context |
       | incoming | 3123  | default |
@@ -234,7 +234,7 @@ Feature: Call Record
       | User      | Boucher  | 1800  | default | yes        | yes                                   | yes                        |
     Given there is an incall "1800@from-extern" to the user "User Boucher"
     Given "User Boucher" has no call recording
-    When incoming call received from "5551231234" to "1800@from-extern"
+    When an incoming call is received from "5551231234" to "1800@from-extern"
     Given I listen on the bus for "call_log_created" messages
     When "User Boucher" answers
     Then "User Boucher" call recording status is "active"
@@ -260,7 +260,7 @@ Feature: Call Record
       | User      | Baker    |
     Given there is an incall "2514@from-extern" to the group "incoming"
     Given "User Baker" has no call recording
-    When incoming call received from "5551231234" to "2514@from-extern"
+    When an incoming call is received from "5551231234" to "2514@from-extern"
     Given I listen on the bus for "call_log_created" messages
     When "User Baker" answers
     Then "User Baker" call recording status is "active"
@@ -286,7 +286,7 @@ Feature: Call Record
       | User      | Anderson |
     Given there is an incall "3123@from-extern" to the queue "incoming"
     Given "User Anderson" has no call recording
-    When incoming call received from "5551231234" to "3123@from-extern"
+    When an incoming call is received from "5551231234" to "3123@from-extern"
     Given I listen on the bus for "call_log_created" messages
     When "User Anderson" answers
     Then "User Anderson" call recording status is "active"
@@ -306,7 +306,7 @@ Feature: Call Record
       | User      | Lewis    | 1800  | default | yes        | yes                                   | no                                    | yes                                   |
       | User      | Walker   | 1801  | default | yes        | yes                                   | yes                                   | no                                    |
     Given there is an incall "1800@from-extern" to the user "User Lewis"
-    When incoming call received from "5551231234" to "1800@from-extern"
+    When an incoming call is received from "5551231234" to "1800@from-extern"
     Given I listen on the bus for "call_log_created" messages
     When "User Lewis" answers
     Then "User Lewis" call recording status is "active"

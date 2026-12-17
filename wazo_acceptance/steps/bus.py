@@ -37,7 +37,8 @@ def then_i_receive_a_message(context, event_name):
 
 
 @then('I receive a "{event_name}" event with data:')
-def then_i_receive_a_event_on_queue(context, event_name):
+def then_i_receive_an_event_with_data(context, event_name):
+
     def event_match():
         event = context.helpers.bus.pop_received_event()
         assert_that(event, has_entries(name=event_name))
@@ -51,6 +52,7 @@ def then_i_receive_a_event_on_queue(context, event_name):
 
 @then('I receive a MessageWaiting event with {nb_msg} messages for mailbox "{mailbox}@{mb_context}"')
 def then_i_receive_a_messagewaiting_event(context, nb_msg, mailbox, mb_context):
+
     def event_match():
         context_name = context.helpers.context.get_by(label=mb_context)['name']
 
@@ -63,7 +65,7 @@ def then_i_receive_a_messagewaiting_event(context, nb_msg, mailbox, mb_context):
             result,
             has_entries(
                 {'Mailbox': f'{mailbox}@{context_name}', 'Waiting': nb_msg},
-            )
+            ),
         )
 
     until.assert_(event_match, interval=0.1, tries=10)
@@ -71,7 +73,7 @@ def then_i_receive_a_messagewaiting_event(context, nb_msg, mailbox, mb_context):
 
 
 @then('I receive a "{event_name}" event with "{wrapper}" data:')
-def then_i_receive_a_event_with_wrapper_on_queue(context, event_name, wrapper):
+def then_i_receive_an_event_with_wrapper_data(context, event_name, wrapper):
     event = context.helpers.bus.pop_received_event()
     assert_that(event, has_entries(name=event_name, data=has_key(wrapper)))
     result = _flatten_nested_dict(event['data'][wrapper])
@@ -89,11 +91,11 @@ def _sleep_to_avoid_race_condition():
 def _flatten_nested_dict(dict_, parent_key='', separator='_'):
     items = []
     for key, value in dict_.items():
-        new_key = '{parent_key}{separator}{key}'.format(
-            parent_key=parent_key, separator=separator, key=key
-        ) if parent_key else key
+        new_key = f'{parent_key}{separator}{key}' if parent_key else key
         if isinstance(value, collections.abc.MutableMapping):
-            items.extend(_flatten_nested_dict(value, new_key, separator=separator).items())
+            items.extend(
+                _flatten_nested_dict(value, new_key, separator=separator).items(),
+            )
         else:
             items.append((new_key, value))
     return dict(items)

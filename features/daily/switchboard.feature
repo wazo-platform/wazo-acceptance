@@ -10,7 +10,7 @@ Feature: Switchboards
       | Inn  | Reception Clerk |
     Given there is an incall "1000@from-extern" to the switchboard "Inn"
     Given I listen on the bus for "switchboard_queued_calls_updated" messages
-    When incoming call received from "incall" to "1000@from-extern"
+    When an incoming call is received from "incall" to "1000@from-extern"
     Then I receive a "switchboard_queued_calls_updated" event
     Then switchboard "Inn" has "incall" in queued calls
     When "Reception Clerk" answers queued call "incall" from switchboard "Inn"
@@ -23,7 +23,7 @@ Feature: Switchboards
     Then "Reception Clerk" is talking to "incall"
 
     When I wait 1 seconds for the call processing
-    When "Reception Clerk" does a blind transfer to "1802@default" with API
+    When "Reception Clerk" does a blind transfer to "1802@default" using the API
     When I wait 3 seconds for wazo-calld load to drop
     Given I listen on the bus for "call_updated" messages
     When "Manager Inn" answers
@@ -31,7 +31,7 @@ Feature: Switchboards
       | peer_caller_id_number |
       | incall                |
     # NOTE(fblackburn): Ideally, the phone will support PAI header
-    Then "Manager Inn" is talking to "incall" from API
+    Then "Manager Inn" is talking to "incall" according to the API
 
   Scenario: Timeout
     Given there are telephony users with infos:
@@ -49,11 +49,11 @@ Feature: Switchboards
     Given there is an incall "1003@from-extern" to the switchboard "no-fallback"
     Given there is an incall "1004@from-extern" to the switchboard "transfer-destination"
 
-    When incoming call received from "i-will-timeout" to "1001@from-extern"
-    When incoming call received from "i-will-not-timeout-1" to "1002@from-extern"
-    When incoming call received from "i-will-not-timeout-2" to "1003@from-extern"
-    When incoming call received from "i-will-be-transferred-to-switchboard" to "1001@from-extern"
-    When incoming call received from "i-will-be-answered" to "1001@from-extern"
+    When an incoming call is received from "i-will-timeout" to "1001@from-extern"
+    When an incoming call is received from "i-will-not-timeout-1" to "1002@from-extern"
+    When an incoming call is received from "i-will-not-timeout-2" to "1003@from-extern"
+    When an incoming call is received from "i-will-be-transferred-to-switchboard" to "1001@from-extern"
+    When an incoming call is received from "i-will-be-answered" to "1001@from-extern"
     When I wait 2 seconds for the call processing
 
     # Transfer call to another switchboard
@@ -61,7 +61,7 @@ Feature: Switchboards
     When "Reception Clerk" answers queued call "i-will-be-transferred-to-switchboard" from switchboard "timeout"
     Then "Reception Clerk" is talking to "i-will-be-transferred-to-switchboard"
     When I wait 1 seconds for the call processing
-    When "Reception Clerk" does a blind transfer to "1004@from-extern" with API
+    When "Reception Clerk" does a blind transfer to "1004@from-extern" using the API
 
     # Answer next call
     Then switchboard "timeout" has "i-will-be-answered" in queued calls
@@ -69,7 +69,7 @@ Feature: Switchboards
 
     When I wait 10 seconds for the timeout to expire
 
-    Then "Reception Clerk" is talking to "i-will-be-answered" from API
+    Then "Reception Clerk" is talking to "i-will-be-answered" according to the API
     Then "i-will-timeout" is hung up
     Then switchboard "no-timeout" has "i-will-not-timeout-1" in queued calls
     Then switchboard "no-fallback" has "i-will-not-timeout-2" in queued calls

@@ -2,11 +2,11 @@ Feature: Backup
 
   Scenario: Log Rotate Backup Files
     Given there are backup files
-    Then backup files successfully rotated
+    Then the backup files are rotated
 
   @no_cleanup_errors_fail
   Scenario: Backup and restore database
-    Given the backup manager asset is copied on the server
+    Given the backup manager asset is copied to the server
     When I execute database backup command
 
     Given there are authentication users with infos:

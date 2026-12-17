@@ -63,7 +63,12 @@ def when_i_request_provisioning_files_using_an_invalid_key(context, count, metho
     base_url = f"https://{host}/device/provisioning/{context.invalid_provisioning_key}"
     for i in range(count):
         try:
-            response = requests.request(method, f"{base_url}/{i:012x}.cfg", verify=False, timeout=5)
+            response = requests.request(
+                method,
+                f"{base_url}/{i:012x}.cfg",
+                verify=False,
+                timeout=5,
+            )
         except requests.exceptions.RequestException:
             # the IP address is banned by fail2ban, possibly during this request
             break
@@ -80,6 +85,6 @@ def _provisioning_files_are_available(context, base_url):
         provd_ip_address = context.helpers.provd.get_default_advertised_ip_address()
         expected_content = file_['expected_content'].replace(
             '{{ provd_ip_address }}',
-            provd_ip_address or '<unknown>'
+            provd_ip_address or '<unknown>',
         )
         assert expected_content in response.text, f'Could not find "{expected_content}" in response "{response.text}"'

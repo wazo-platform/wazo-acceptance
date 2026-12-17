@@ -9,7 +9,7 @@ Feature: Stats generation
       | name       | exten | context | agents | option_joinempty |
       | stat-queue | 3521  | default | 021    | unavailable      |
     Given there is no hour change in the next 30 seconds
-    Given agent "021" is logged
+    Given agent "021" is logged in
 
     # Answered call
     When chan_test calls "3521@default" with id "3521-answered"
@@ -24,7 +24,7 @@ Feature: Stats generation
     When chan_test hangs up channel with id "3521-abandoned"
 
     # Blocked call
-    When I unlog agent "021" from API
+    When I log out agent "021" using the API
     When chan_test calls "3521@default" with id "3521-blocked"
     When I wait 2 seconds to simulate call center
     When chan_test hangs up channel with id "3521-blocked"
@@ -46,20 +46,20 @@ Feature: Stats generation
     Given there is no hour change in the next 30 seconds
 
     # First cycle
-    When I log agent "1003" from API
+    When I log in agent "1003" using the API
     When I pause agent "1003"
     When I wait 2 seconds during my pause
     When I unpause agent "1003"
-    When I wait 3 seconds while being logged on
-    When I unlog agent "1003" from API
+    When I wait 3 seconds while logged in
+    When I log out agent "1003" using the API
 
     # Second cycle
-    When I log agent "1003" from API
+    When I log in agent "1003" using the API
     When I pause agent "1003"
     When I wait 2 seconds during my pause
     When I unpause agent "1003"
-    When I wait 1 seconds while being logged on
-    When I unlog agent "1003" from API
+    When I wait 1 seconds while logged in
+    When I log out agent "1003" using the API
 
     When I wait 1 seconds for the call processing
     When I generate contact center stats
@@ -77,7 +77,7 @@ Feature: Stats generation
       | stat-queue_1 | 3521  | default | 1003   | 2                 |
       | stat-queue_2 | 3522  | default | 1003   | 0                 |
     Given there is no hour change in the next 30 seconds
-    Given agent "1003" is logged
+    Given agent "1003" is logged in
 
     # First call 2 seconds in conversation 2 seconds wrapup
     When chan_test calls "3521@default" with id "3521-answered"
@@ -108,7 +108,7 @@ Feature: Stats generation
       | name       | exten | context | agents |
       | stat-queue | 3523  | default | 023    |
     Given there is no hour change in the next 30 seconds
-    Given agent "023" is logged
+    Given agent "023" is logged in
 
     When chan_test places calls in order:
       | exten | context | call_id                |

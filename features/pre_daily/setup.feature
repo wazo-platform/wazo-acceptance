@@ -9,4 +9,4 @@ Feature: Setup freshly installed machine
     Then I can create an admin token
     Then monit does not monitor the service "isc-dhcp-server"
     Then the wizard is correctly set up
-    Then autoprov endpoint language should be correctly configured as "fr_FR"
+    Then the autoprov endpoint language is "fr_FR"

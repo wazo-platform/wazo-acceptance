@@ -1,10 +1,13 @@
-# Copyright 2018-2024 The Wazo Authors  (see the AUTHORS file)
+# Copyright 2018-2026 The Wazo Authors  (see the AUTHORS file)
 # SPDX-License-Identifier: GPL-3.0-or-later
 
 import subprocess
 from collections import namedtuple
 
-SIPConfig = namedtuple('SIPConfig', ('sip_port', 'rtp_port', 'sip_name', 'sip_passwd', 'sip_host'))
+SIPConfig = namedtuple(
+    'SIPConfig',
+    ('sip_port', 'rtp_port', 'sip_name', 'sip_passwd', 'sip_host'),
+)
 
 
 class _AbstractAvailablePortFinder:
@@ -21,7 +24,9 @@ class _AbstractAvailablePortFinder:
         raise Exception('All ports are used')
 
     def _port_is_available(self, port, existing_phones):
-        return port not in self._used_ports(existing_phones) and not self._port_in_use(port)
+        return port not in self._used_ports(existing_phones) and not self._port_in_use(
+            port,
+        )
 
     def _used_ports(self, existing_phones):
         for phone in existing_phones:
@@ -76,8 +81,12 @@ class SIPConfigGenerator:
 
     def create(self, endpoint_sip):
         existing_phones = self._phone_register.phones()
-        sip_port = _AvailableSipPortFinder(self._sip_port_range).get_available_port(existing_phones)
-        rtp_port = _AvailableRTPPortFinder(self._rtp_port_range).get_available_port(existing_phones)
+        sip_port = _AvailableSipPortFinder(self._sip_port_range).get_available_port(
+            existing_phones,
+        )
+        rtp_port = _AvailableRTPPortFinder(self._rtp_port_range).get_available_port(
+            existing_phones,
+        )
         sip_name = self._sip_helper.get_auth_option(endpoint_sip, 'username')
         sip_passwd = self._sip_helper.get_auth_option(endpoint_sip, 'password')
         sip_host = self._host

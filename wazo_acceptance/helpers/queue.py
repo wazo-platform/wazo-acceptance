@@ -1,4 +1,4 @@
-# Copyright 2019-2023 The Wazo Authors  (see the AUTHORS file)
+# Copyright 2019-2026 The Wazo Authors  (see the AUTHORS file)
 # SPDX-License-Identifier: GPL-3.0-or-later
 
 
@@ -46,9 +46,13 @@ class Queue:
 
     def add_agent_member(self, queue, agent, penalty=0):
         penalty = int(penalty)
-        self._context.confd_client.queues(queue).add_agent_member(agent, penalty=penalty)
+        self._context.confd_client.queues(queue).add_agent_member(
+            agent,
+            penalty=penalty,
+        )
         self._context.add_cleanup(
-            self._confd_client.queues(queue).remove_agent_member, agent
+            self._confd_client.queues(queue).remove_agent_member,
+            agent,
         )
 
     def add_user_member(self, queue, user):

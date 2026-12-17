@@ -16,8 +16,8 @@ Feature: Skill
     Given agent "1802" has skill "french" with weight 50
     Given there is an incall "3851@from-extern" to the queue "lobby" with skill "english"
     Given there is an incall "3852@from-extern" to the queue "lobby" with skill "french"
-    Given agent "1801" is logged
-    Given agent "1802" is logged
+    Given agent "1801" is logged in
+    Given agent "1802" is logged in
     When chan_test calls "3851@from-extern"
     Then "English Man" is ringing
     Then "French Potato" is hung up
@@ -35,7 +35,7 @@ Feature: Skill
     Given there are queues with infos:
       | name  | exten | context | retry_on_timeout | options_timeout | strategy | retry | agents         |
       | lobby | 3801  | default | true             | 5               | ringall  | 1     | 1801,1802,1803 |
-    Given there are "waiting" skill rule with infos:
+    Given there is a skill rule "waiting" with infos:
       | definition            |
       | WT < 10, english > 89 |
       | WT < 20, english > 79 |
@@ -44,9 +44,9 @@ Feature: Skill
     Given agent "1802" has skill "english" with weight 80
     Given agent "1803" has skill "english" with weight 70
     Given there is an incall "3801@from-extern" to the queue "lobby" with skill "waiting"
-    Given agent "1801" is logged
-    Given agent "1802" is logged
-    Given agent "1803" is logged
+    Given agent "1801" is logged in
+    Given agent "1802" is logged in
+    Given agent "1803" is logged in
     When chan_test calls "3801@from-extern"
     Then "English High" is ringing
     Then "English Medium" is hung up

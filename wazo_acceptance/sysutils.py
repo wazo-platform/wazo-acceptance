@@ -61,7 +61,14 @@ class RemoteSysUtils:
         return res
 
     def is_process_running(self, service_name):
-        command = ['systemctl', 'show', '--property', 'ActiveState', '--value', service_name]
+        command = [
+            'systemctl',
+            'show',
+            '--property',
+            'ActiveState',
+            '--value',
+            service_name,
+        ]
         output = self._ssh_client.out_call(command).strip()
         if output == 'inactive':
             return False
@@ -75,14 +82,28 @@ class RemoteSysUtils:
         return self._ssh_client.out_call(command).strip()
 
     def _get_pid(self, service_name):
-        command = ['systemctl', 'show', '--property', 'MainPID', '--value', service_name]
+        command = [
+            'systemctl',
+            'show',
+            '--property',
+            'MainPID',
+            '--value',
+            service_name,
+        ]
         pid = self._ssh_client.out_call(command).strip()
         if not pid:
             raise Exception(f'Unknown PID for {service_name}')
         return pid
 
     def process_limitnofile(self, service_name):
-        command = ['systemctl', 'show', '--property', 'LimitNOFILE', '--value', service_name]
+        command = [
+            'systemctl',
+            'show',
+            '--property',
+            'LimitNOFILE',
+            '--value',
+            service_name,
+        ]
         return self._ssh_client.out_call(command).strip()
 
     def start_service(self, service_name):

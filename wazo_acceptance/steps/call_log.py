@@ -66,6 +66,7 @@ def _last_call_log_recordings(context):
 
 @then('the last call log has {count} recordings')
 def then_the_last_call_log_has_n_recordings(context, count):
+
     def _assert():
         assert_that(_last_call_log_recordings(context), has_length(int(count)))
 

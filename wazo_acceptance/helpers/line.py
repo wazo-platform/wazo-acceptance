@@ -1,4 +1,4 @@
-# Copyright 2019-2022 The Wazo Authors  (see the AUTHORS file)
+# Copyright 2019-2026 The Wazo Authors  (see the AUTHORS file)
 # SPDX-License-Identifier: GPL-3.0-or-later
 
 
@@ -20,7 +20,10 @@ class Line:
 
     def add_application(self, line, application):
         self._confd_client.lines(line).add_application(application)
-        self._context.add_cleanup(self._confd_client.lines(line).remove_application, application)
+        self._context.add_cleanup(
+            self._confd_client.lines(line).remove_application,
+            application,
+        )
 
     def add_device(self, line, device):
         self._confd_client.lines(line).add_device(device)

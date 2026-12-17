@@ -18,7 +18,7 @@ Feature: Presence updated
     Then I receive a "chatd_presence_updated" event with data:
       | line_state |
       | talking    |
-    Then "James Bond" has their line state to "talking"
+    Then "James Bond" has the line state "talking"
 
   Scenario: Presence line holding state
     Given there are telephony users with infos:
@@ -32,11 +32,11 @@ Feature: Presence updated
     Then I receive a "chatd_presence_updated" event with data:
       | line_state |
       | holding    |
-    Then "Ti-Me Pare" has their line state to "holding"
-    Then "James Bond" has their line state to "talking"
+    Then "Ti-Me Pare" has the line state "holding"
+    Then "James Bond" has the line state "talking"
     When "Ti-Me Pare" resumes their call
     Then I receive a "chatd_presence_updated" event with data:
       | line_state |
       | talking    |
-    Then "Ti-Me Pare" has their line state to "talking"
-    Then "James Bond" has their line state to "talking"
+    Then "Ti-Me Pare" has the line state "talking"
+    Then "James Bond" has the line state "talking"

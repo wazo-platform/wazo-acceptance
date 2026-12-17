@@ -1,4 +1,4 @@
-# Copyright 2022 The Wazo Authors  (see the AUTHORS file)
+# Copyright 2022-2026 The Wazo Authors  (see the AUTHORS file)
 # SPDX-License-Identifier: GPL-3.0-or-later
 
 from behave import given
@@ -12,6 +12,9 @@ def given_package_is_installed(context, package_name):
         equal_to(True),
     )
     assert_that(
-        context.remote_sysutils.send_command(['apt-get', '-y', 'install', package_name], check=True),
+        context.remote_sysutils.send_command(
+            ['apt-get', '-y', 'install', package_name],
+            check=True,
+        ),
         equal_to(True),
     )

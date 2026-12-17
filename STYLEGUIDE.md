@@ -27,9 +27,15 @@ Feature: Scenarios to test
     Given a precondition with table
       | long_key_with_a_small_value | key2 |
       | left_align                  | val2 |
-    When something happen with 12 parameters
+    When something happens with 12 parameters
     Then I assert something
 ```
+
+## Python files
+
+* only step decorators and their functions can use the 120 characters that black
+  allows; wrap other code at 88 and keep a trailing comma so that black does not
+  join it back
 
 ## Helper files
 
@@ -41,6 +47,8 @@ You should write helper files if:
 
 ## Step files
 
+* the sentence must be plain, complete and in the present tense (e.g. `the backup
+  files are rotated`, not `backup files should be rotated`)
 * the function name must be prefixed by the decorator name
   (`step`/`given`/`when`/`then`); when its decorators mix keywords, use the
   `step_` prefix

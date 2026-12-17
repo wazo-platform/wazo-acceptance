@@ -41,7 +41,7 @@ Feature: Queue log event generation
     Given there are queues with infos:
       | name | exten | context | agents |
       | q03  | 3503  | default | 003    |
-    Given agent "003" is logged
+    Given agent "003" is logged in
     When chan_test calls "3503@default" with id "3503-1"
     When I wait 2 seconds for the call processing
     When "Agent 003" answers
@@ -57,7 +57,7 @@ Feature: Queue log event generation
     Given there are queues with infos:
       | name | exten | context | agents | option_timeout |
       | q04  | 3504  | default | 004    | 5              |
-    Given agent "004" is logged
+    Given agent "004" is logged in
     When chan_test calls "3504@default" with id "3504-1"
     When I wait 7 seconds for the timeout to expire
     When chan_test hangs up channel with id "3504-1"
@@ -102,10 +102,10 @@ Feature: Queue log event generation
     Given there are telephony users with infos:
       | firstname | lastname | exten | context | with_phone | agent_number |
       | Agent     | 007      | 1507  | default | yes        | 007          |
-    When I log agent "007" from phone
+    When I log in agent "007" from the phone
     When I wait 3 seconds for the call processing
     # Login twice = failure = only one event
-    When I log agent "007" from phone
+    When I log in agent "007" from the phone
     When I wait 3 seconds for the call processing
     Then queue_log contains 1 "AGENTCALLBACKLOGIN" events for agent "007"
 
@@ -114,12 +114,12 @@ Feature: Queue log event generation
     Given there are telephony users with infos:
       | firstname | lastname | exten | context | with_phone | agent_number |
       | Agent     | 008      | 1508  | default | yes        | 008          |
-    When I log agent "008" from phone
+    When I log in agent "008" from the phone
     When I wait 3 seconds for the call processing
-    When I unlog agent "008" from phone
+    When I log out agent "008" from the phone
     When I wait 3 seconds for the call processing
     # Logoff twice = failure = only one event
-    When I unlog agent "008" from phone
+    When I log out agent "008" from the phone
     When I wait 3 seconds for the call processing
     Then queue_log contains 1 "AGENTCALLBACKLOGOFF" events for agent "008"
 
@@ -131,7 +131,7 @@ Feature: Queue log event generation
     Given there are queues with infos:
       | name | exten | context | agents |
       | q09  | 3509  | default | 009    |
-    Given agent "009" is logged
+    Given agent "009" is logged in
     When chan_test calls "3509@default" with id "3509-1"
     When I wait 2 seconds to simulate call center
     When "Agent 009" answers
@@ -147,7 +147,7 @@ Feature: Queue log event generation
     Given there are queues with infos:
       | name | exten | context | agents |
       | q10  | 3510  | default | 010    |
-    Given agent "010" is logged
+    Given agent "010" is logged in
     When chan_test calls "3510@default" with id "3510-1"
     When I wait 1 seconds to simulate call center
     When "Agent 010" answers
@@ -180,7 +180,7 @@ Feature: Queue log event generation
     Given there are queues with infos:
       | name | exten | context | timeout | option_timeout | agents |
       | q12  | 3512  | default | 10      | 5              | 012    |
-    Given agent "012" is logged
+    Given agent "012" is logged in
     When chan_test calls "3512@default" with caller ID name "3512-1"
     # Only the first call needs time to be processed to reach the agent
     When I wait 2 seconds for the call processing
@@ -192,7 +192,7 @@ Feature: Queue log event generation
   Scenario: 13 Generate corrupt stats
     Given there are corrupt entries in queue_log
     When I execute the command wazo-stat
-    Then the command wazo-stat did not return any error
+    Then the command wazo-stat returns no error
 
   Scenario: 14 Generation of event PAUSEALL and UNPAUSEALL
     Given there is no queue_log for agent "014"
@@ -202,7 +202,7 @@ Feature: Queue log event generation
     Given there are queues with infos:
       | name | exten | context | timeout | option_timeout | agents |
       | q14  | 3514  | default | 10      | 5              | 014    |
-    Given agent "014" is logged
+    Given agent "014" is logged in
     When I pause agent "014"
     When I unpause agent "014"
     Then queue_log contains 1 "PAUSEALL" events for agent "014"
@@ -216,7 +216,7 @@ Feature: Queue log event generation
     Given there are queues with infos:
       | name | exten | context | option_wrapuptime | agents |
       | q15  | 3515  | default | 5                 | 015    |
-    Given agent "015" is logged
+    Given agent "015" is logged in
     When chan_test calls "3515@default" with id "3515-1"
     When I wait 1 seconds for the call processing
     When "Agent 015" answers

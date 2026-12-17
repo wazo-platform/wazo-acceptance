@@ -1,4 +1,4 @@
-# Copyright 2019-2025 The Wazo Authors  (see the AUTHORS file)
+# Copyright 2019-2026 The Wazo Authors  (see the AUTHORS file)
 # SPDX-License-Identifier: GPL-3.0-or-later
 
 
@@ -9,7 +9,9 @@ class Asterisk:
 
     def send_to_asterisk_cli(self, asterisk_command):
         response = self._ssh_client.out_call(self._format_command(asterisk_command))
-        if asterisk_command.startswith('test ') and response.startswith("No such command 'test"):
+        if asterisk_command.startswith('test ') and response.startswith(
+            "No such command 'test",
+        ):
             raise Exception('chan_test.so needs to be loaded on the stack')
         return response
 

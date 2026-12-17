@@ -13,8 +13,8 @@ def given_there_are_skill_rules_with_infos(context):
         context.helpers.queue_skill_rule.create(body)
 
 
-@given('there are "{skill_name}" skill rule with infos:')
-def given_there_are_name_skill_rule_with_infos(context, skill_name):
+@given('there is a skill rule "{skill_name}" with infos:')
+def given_there_is_a_skill_rule_with_infos(context, skill_name):
     context.table.require_columns(['definition'])
     rules = [{'definition': row.get('definition')} for row in context.table]
     body = {'name': skill_name, 'rules': rules}

@@ -10,25 +10,25 @@ Feature: Agent
     Given the queue "my-queue" has agents:
       | agent_number |
       | 1003         |
-    When I log agent "1003" from phone
+    When I log in agent "1003" from the phone
     Then "User 003" hears the sound file "agent-loginok"
     When I wait 3 seconds for the call processing
-    Then the agent "1003" is logged
-    When I unlog agent "1003" from phone
+    Then the agent "1003" is logged in
+    When I log out agent "1003" from the phone
     Then "User 003" hears the sound file "vm-goodbye"
     When I wait 3 seconds for the call processing
-    Then the agent "1003" is not logged
+    Then the agent "1003" is not logged in
 
   Scenario: Toggle agent status from the phone
     Given there are telephony users with infos:
       | firstname | lastname | exten | context | agent_number |
       | User      | 003      | 1003  | default | 1003         |
-    When I toggle agent "1003" status from phone
+    When I toggle the status of agent "1003" from the phone
     When I wait 3 seconds for the call processing
-    Then the agent "1003" is logged
-    When I toggle agent "1003" status from phone
+    Then the agent "1003" is logged in
+    When I toggle the status of agent "1003" from the phone
     When I wait 3 seconds for the call processing
-    Then the agent "1003" is not logged
+    Then the agent "1003" is not logged in
 
   Scenario: Login and logout an agent from function keys
     Given there are devices with infos:
@@ -43,10 +43,10 @@ Feature: Agent
       | 2        | agent            | 1003              | logout             |
     When "User 003" presses function key "1"
     When I wait 3 seconds for the call processing
-    Then the agent "1003" is logged
+    Then the agent "1003" is logged in
     When "User 003" presses function key "2"
     When I wait 3 seconds for the call processing
-    Then the agent "1003" is not logged
+    Then the agent "1003" is not logged in
 
   Scenario: Toggle agent status from the function key
     Given there are devices with infos:
@@ -60,10 +60,10 @@ Feature: Agent
       | 1        | agent            | 1003              | toggle             |
     When "User 003" presses function key "1"
     When I wait 3 seconds for the call processing
-    Then the agent "1003" is logged
+    Then the agent "1003" is logged in
     When "User 003" presses function key "1"
     When I wait 3 seconds for the call processing
-    Then the agent "1003" is not logged
+    Then the agent "1003" is not logged in
 
   Scenario: Assign agent penalty
     Given there are telephony users with infos:
@@ -76,8 +76,8 @@ Feature: Agent
       | Pare | House | 3801  | default |
     Given queue "Pare" has agent "1802" with penalty 1
     Given queue "Pare" has agent "1803" with penalty 5
-    Given agent "1802" is logged
-    Given agent "1803" is logged
+    Given agent "1802" is logged in
+    Given agent "1803" is logged in
     When "James Bond" calls "3801"
     When I wait 1 seconds for the call processing
     Then "Ti-Me Pare" is ringing

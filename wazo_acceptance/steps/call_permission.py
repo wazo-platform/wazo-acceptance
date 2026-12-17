@@ -1,4 +1,4 @@
-# Copyright 2020-2025 The Wazo Authors  (see the AUTHORS file)
+# Copyright 2020-2026 The Wazo Authors  (see the AUTHORS file)
 # SPDX-License-Identifier: GPL-3.0-or-later
 
 from behave import given
@@ -26,4 +26,6 @@ def given_there_are_call_permissions_with_infos(context):
         if body.get('outcall'):
             for name in body.get('outcall').split(','):
                 outcall = context.helpers.outcall.get_by(search=name)
-                context.confd_client.outcalls(outcall).add_call_permission(call_permission)
+                context.confd_client.outcalls(outcall).add_call_permission(
+                    call_permission,
+                )

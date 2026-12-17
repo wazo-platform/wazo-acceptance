@@ -1,4 +1,4 @@
-# Copyright 2019-2023 The Wazo Authors  (see the AUTHORS file)
+# Copyright 2019-2026 The Wazo Authors  (see the AUTHORS file)
 # SPDX-License-Identifier: GPL-3.0-or-later
 
 
@@ -10,7 +10,9 @@ class Extension:
 
     def create(self, body):
         if not body.get('context'):
-            body['context'] = self._context.helpers.context.get_by(label='default')['name']
+            body['context'] = self._context.helpers.context.get_by(
+                label='default',
+            )['name']
         with self._context.helpers.bus.wait_for_asterisk_reload(dialplan=True):
             extension = self._confd_client.extensions.create(body)
         self._context.add_cleanup(self._confd_client.extensions.delete, extension)

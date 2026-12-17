@@ -70,7 +70,7 @@ Feature: Schedule call distribution
     | periods | months | month_days | week_days | hours_start | hours_end |
     | open    | 1      | 1          | 1         | 00:00       | 00:01     |
     Given there is an incall "1002@from-extern" to the user "Clark Kent"
-    Given I have a schedule "incall-closed" associated to incall "1002@from-extern"
+    Given the incall "1002@from-extern" has the schedule "incall-closed"
     When chan_test calls "1002@from-extern"
     When I wait 4 seconds for the call to be forwarded
     Then "Bruce Wayne" is ringing

@@ -1,4 +1,4 @@
-# Copyright 2019-2025 The Wazo Authors  (see the AUTHORS file)
+# Copyright 2019-2026 The Wazo Authors  (see the AUTHORS file)
 # SPDX-License-Identifier: GPL-3.0-or-later
 
 from __future__ import annotations
@@ -26,8 +26,15 @@ class Bus:
         self._received_events = None
 
     @contextmanager
-    def wait_for_asterisk_reload(self, dialplan=False, pjsip=False, queue=False,
-                                 confbridge=False, voicemail=False, parking=False):
+    def wait_for_asterisk_reload(
+        self,
+        dialplan=False,
+        pjsip=False,
+        queue=False,
+        confbridge=False,
+        voicemail=False,
+        parking=False,
+    ):
         commands = []
         if dialplan:
             commands.append('dialplan reload')
@@ -99,7 +106,9 @@ class Bus:
         try:
             yield
         finally:
-            self._websocket_thread.join(timeout=self._context.wazo_config['reload_timeout'])
+            self._websocket_thread.join(
+                timeout=self._context.wazo_config['reload_timeout'],
+            )
             if self._websocket_thread.is_alive():
                 logger.warning('No event received for %s', event_name)
             self._stop()
@@ -111,7 +120,7 @@ class Bus:
         for event in events:
             self._websocketd_client.on(
                 event,
-                functools.partial(self._save_event, event)
+                functools.partial(self._save_event, event),
             )
         self._start()
         self._context.add_cleanup(self._stop)
@@ -136,7 +145,11 @@ class Bus:
 
         logger.debug('Waiting for websocket to be ready...')
         try:
-            until.true(lambda: self._websocketd_client.is_running, interval=0.5, timeout=5)
+            until.true(
+                lambda: self._websocketd_client.is_running,
+                interval=0.5,
+                timeout=5,
+            )
         except until.NoMoreTries:
             self._websocketd_client.stop()
             self._websocket_thread.join()

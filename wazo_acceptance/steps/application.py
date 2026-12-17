@@ -7,7 +7,7 @@ from wazo_test_helpers import until
 
 
 @given('there are applications with infos:')
-def given_there_are_application_with_info(context):
+def given_there_are_applications_with_infos(context):
     for row in context.table:
         config = row.as_dict()
 
@@ -25,9 +25,12 @@ def when_user_picks_up_the_call_from_the_application(context, firstname, app_nam
         context.helpers.application.get_first_call,
         application['uuid'],
         timeout=3,
-        interval=0.25
+        interval=0.25,
     )
-    node = context.calld_client.applications.create_node(application['uuid'], [incoming_call['id']])
+    node = context.calld_client.applications.create_node(
+        application['uuid'],
+        [incoming_call['id']],
+    )
 
     user = context.helpers.confd_user.get_by(firstname=firstname)
     user_exten = user['lines'][0]['extensions'][0]['exten']

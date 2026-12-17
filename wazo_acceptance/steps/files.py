@@ -37,19 +37,19 @@ def given_there_are_backup_files(context):
         context.remote_sysutils.send_command(['touch', file_])
         context.add_cleanup(
             context.remote_sysutils.send_command,
-            ['rm', '-f', f'{file_}']
+            ['rm', '-f', f'{file_}'],
         )
 
 
-@then('backup files successfully rotated')
-def then_backup_files_successfully_rotated(context):
+@then('the backup files are rotated')
+def then_the_backup_files_are_rotated(context):
     rotated_files = [
         os.path.join(BACKUP_DIR, 'data.tgz.{num}'),
         os.path.join(BACKUP_DIR, 'db.tgz.{num}'),
     ]
 
     context.remote_sysutils.send_command(
-        ['/usr/sbin/logrotate', '-f', '/etc/logrotate.d/wazo-backup']
+        ['/usr/sbin/logrotate', '-f', '/etc/logrotate.d/wazo-backup'],
     )
 
     expected_files = [file_.format(num='1') for file_ in rotated_files]
@@ -58,11 +58,11 @@ def then_backup_files_successfully_rotated(context):
         assert context.remote_sysutils.path_exists(expected_file)
         context.add_cleanup(
             context.remote_sysutils.send_command,
-            ['rm', '-f', f'{expected_file}']
+            ['rm', '-f', f'{expected_file}'],
         )
 
     context.remote_sysutils.send_command(
-        ['/usr/sbin/logrotate', '-f', '/etc/logrotate.d/wazo-backup']
+        ['/usr/sbin/logrotate', '-f', '/etc/logrotate.d/wazo-backup'],
     )
 
     expected_files = [file_.format(num='2') for file_ in rotated_files]
@@ -70,7 +70,7 @@ def then_backup_files_successfully_rotated(context):
         assert context.remote_sysutils.path_exists(expected_file)
         context.add_cleanup(
             context.remote_sysutils.send_command,
-            ['rm', '-f', f'{expected_file}']
+            ['rm', '-f', f'{expected_file}'],
         )
 
 
@@ -195,8 +195,8 @@ def given_user_has_no_call_recording(context, firstname, lastname):
     context.ssh_client.check_call(command)
 
 
-@then('autoprov endpoint language should be correctly configured as "{expected_language}"')
-def then_the_autoprov_language_is_setup_correctly(context, expected_language):
+@then('the autoprov endpoint language is "{expected_language}"')
+def then_the_autoprov_endpoint_language_is(context, expected_language):
     file_content = context.remote_sysutils.get_content_file(AUTOPROV_WIZARD_FILE)
     language_setting = f'language = {expected_language}'
     assert_that(file_content, contains_string(language_setting))

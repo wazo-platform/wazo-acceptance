@@ -1,4 +1,4 @@
-# Copyright 2014-2025 The Wazo Authors  (see the AUTHORS file)
+# Copyright 2014-2026 The Wazo Authors  (see the AUTHORS file)
 # SPDX-License-Identifier: GPL-3.0-or-later
 
 import logging
@@ -17,13 +17,12 @@ DEFAULT_GLOBAL_CONFIG = {
     'log_file': '/tmp/wazo-acceptance.log',
     'debug': {
         'global': False,
-
         'linphone': False,
         'wazo_acceptance': False,
         'wazo_test_helpers': False,
         'wazo_websocketd_client': False,
     },
-    'instances': {}
+    'instances': {},
 }
 DEFAULT_INSTANCE_CONFIG = {
     'master_host': None,
@@ -102,11 +101,12 @@ def load_config(config_dir=None):
     instances = config['instances']
 
     if not instances:
-        raise Exception('At least one instance should be defined. See the README for the format.')
+        raise Exception(
+            'At least one instance should be defined. See the README for the format.',
+        )
 
     # set default config for each instance
-    instances = {instance: ChainMap(instances[instance], deepcopy(DEFAULT_INSTANCE_CONFIG))
-                 for instance in instances}
+    instances = {instance: ChainMap(instances[instance], deepcopy(DEFAULT_INSTANCE_CONFIG)) for instance in instances}
 
     for instance_config in instances.values():
         _config_update_host(instance_config)
@@ -119,7 +119,9 @@ def load_config(config_dir=None):
 def _config_post_processor(config):
     if 'db_uri' not in config:
         config['db_uri'] = f'postgresql://asterisk:proformatique@{config["wazo_host"]}/asterisk'
-    config['bus_url'] = 'amqp://{username}:{password}@{host}:{port}//'.format(**config['bus'])
+    config['bus_url'] = 'amqp://{username}:{password}@{host}:{port}//'.format(
+        **config['bus'],
+    )
 
 
 def _config_update_host(config):

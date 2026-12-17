@@ -231,9 +231,9 @@ def when_chan_test_hangs_up_channel_with_id(context, channel_id):
     context.helpers.asterisk.send_to_asterisk_cli(cmd)
 
 
-@when('incoming call received from "{incall_name}" to "{exten}@{exten_context}"')
-@when('incoming call received from "{incall_name}" to "{exten}@{exten_context}" with callerid "{callerid}"')
-def when_incoming_call_received_from_name_to_exten(context, incall_name, exten, exten_context, callerid=None):
+@when('an incoming call is received from "{incall_name}" to "{exten}@{exten_context}"')
+@when('an incoming call is received from "{incall_name}" to "{exten}@{exten_context}" with caller ID "{callerid}"')
+def when_an_incoming_call_is_received(context, incall_name, exten, exten_context, callerid=None):
     context_name = context.helpers.context.get_by(label=exten_context)['name']
     body = {'context': context_name}
     trunk = context.helpers.trunk.create(body)
@@ -264,9 +264,18 @@ def when_incoming_call_received_from_name_to_exten(context, incall_name, exten, 
 @then('"{tracking_id}" hears the sound file "{sound_file_name}"')
 def then_user_hears_the_sound_file(context, tracking_id, sound_file_name):
     phone = context.phone_register.get_phone(tracking_id)
-    channel_id = until.return_(_phone_has_one_channel, context, tracking_id, phone, timeout=5)
+    channel_id = until.return_(
+        _phone_has_one_channel,
+        context,
+        tracking_id,
+        phone,
+        timeout=5,
+    )
     until.assert_(
-        _sound_is_playing, context, channel_id, sound_file_name,
+        _sound_is_playing,
+        context,
+        channel_id,
+        sound_file_name,
         timeout=8,
         interval=0.5,
         message=f'The sound {sound_file_name} is not playing',
@@ -274,11 +283,14 @@ def then_user_hears_the_sound_file(context, tracking_id, sound_file_name):
 
 
 def _phone_has_one_channel(context, tracking_id, phone):
-    channel_ids = context.ari_client.endpoints.get(tech='PJSIP', resource=phone.sip_username).json['channel_ids']
+    channel_ids = context.ari_client.endpoints.get(
+        tech='PJSIP',
+        resource=phone.sip_username,
+    ).json['channel_ids']
     assert_that(
         channel_ids,
         has_length(1),
-        f'Cannot choose an active channel for "{tracking_id}" (sip:{phone.sip_username})'
+        f'Cannot choose an active channel for "{tracking_id}" (sip:{phone.sip_username})',
     )
     channel_id = channel_ids[0]
     return channel_id
@@ -291,15 +303,25 @@ def _sound_is_playing(context, channel_id, sound_file_name):
         raise AssertionError(e)
 
     assert channel.json['dialplan']['app_name'] == 'Playback', f"Wrong Asterisk app: {channel.json['dialplan']}"
-    assert channel.json['dialplan']['app_data'] == sound_file_name, f"Wrong Asterisk app data: {channel.json['dialplan']}"
+    assert (
+        channel.json['dialplan']['app_data'] == sound_file_name
+    ), f"Wrong Asterisk app data: {channel.json['dialplan']}"
 
 
 @then('"{tracking_id}" hears an authentication message')
 def then_user_hears_an_authentication_message(context, tracking_id):
     phone = context.phone_register.get_phone(tracking_id)
-    channel_id = until.return_(_phone_has_one_channel, context, tracking_id, phone, timeout=5)
+    channel_id = until.return_(
+        _phone_has_one_channel,
+        context,
+        tracking_id,
+        phone,
+        timeout=5,
+    )
     until.assert_(
-        _authenticate_sound_is_playing, context, channel_id,
+        _authenticate_sound_is_playing,
+        context,
+        channel_id,
         timeout=8,
         interval=0.5,
         message='The user is not being asked to authenticate',

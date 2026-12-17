@@ -8,7 +8,7 @@ Feature: user blocklist
     Given the user "Charlie Blocker" has a blocklist with:
       | label | number       |
       | bad   | +15555555555 |
-    When incoming call received from "trunk" to "1001@from-extern" with callerid ""Bad" <+15555555555>"
+    When an incoming call is received from "trunk" to "1001@from-extern" with caller ID ""Bad" <+15555555555>"
     When I wait 1 seconds for the call processing
     Then "Charlie Blocker" is not ringing
     Then "trunk" hears the sound file "user-unreachable"
@@ -24,6 +24,6 @@ Feature: user blocklist
     Given the user "Charlie Blocker" has a blocklist with:
       | label | number       |
       | bad   | +15555555551 |
-    When incoming call received from "trunk" to "1001@from-extern" with callerid ""Good" <+15555555555>"
+    When an incoming call is received from "trunk" to "1001@from-extern" with caller ID ""Good" <+15555555555>"
     When I wait 1 seconds for the call processing
     Then "Charlie Blocker" is ringing showing "Good"

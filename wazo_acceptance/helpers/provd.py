@@ -1,4 +1,4 @@
-# Copyright 2013-2024 The Wazo Authors  (see the AUTHORS file)
+# Copyright 2013-2026 The Wazo Authors  (see the AUTHORS file)
 # SPDX-License-Identifier: GPL-3.0-or-later
 
 import requests
@@ -25,7 +25,10 @@ class Provd:
         self._provd_client.params.update('plugin_server', url)
         with self._provd_client.plugins.update() as operation_progress:
             until.assert_(
-                self._operation_successful, operation_progress, tries=20, interval=0.5
+                self._operation_successful,
+                operation_progress,
+                tries=20,
+                interval=0.5,
             )
 
     def get_latest_plugin_name(self, plugin_name):
@@ -44,7 +47,10 @@ class Provd:
     def install_plugin(self, plugin_name):
         with self._provd_client.plugins.install(plugin_name) as operation_progress:
             until.assert_(
-                self._operation_successful, operation_progress, tries=20, interval=0.5
+                self._operation_successful,
+                operation_progress,
+                tries=20,
+                interval=0.5,
             )
 
     def create_device_via_http_request(self, path, user_agent, mac=None):
@@ -82,5 +88,10 @@ class Provd:
 
     def get_default_advertised_ip_address(self):
         server_path = '/tmp'
-        self._context.helpers.asset.copy_asset_to_server('provd-get-default-ip-address.sh', server_path)
-        return self._context.ssh_client.out_call(['bash', f'{server_path}/provd-get-default-ip-address.sh']).strip()
+        self._context.helpers.asset.copy_asset_to_server(
+            'provd-get-default-ip-address.sh',
+            server_path,
+        )
+        return self._context.ssh_client.out_call(
+            ['bash', f'{server_path}/provd-get-default-ip-address.sh'],
+        ).strip()

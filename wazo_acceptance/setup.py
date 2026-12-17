@@ -1,4 +1,4 @@
-# Copyright 2015-2025 The Wazo Authors  (see the AUTHORS file)
+# Copyright 2015-2026 The Wazo Authors  (see the AUTHORS file)
 # SPDX-License-Identifier: GPL-3.0-or-later
 
 import logging
@@ -98,7 +98,7 @@ def setup_auth_token(context):
     context.auth_client = AuthClient(
         username='wazo-acceptance',
         password='hidden',
-        **context.wazo_config['auth']
+        **context.wazo_config['auth'],
     )
     context.token = auth.new_auth_token(context)
     context.auth_client.set_token(context.token)
