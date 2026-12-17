@@ -263,7 +263,7 @@ def when_user_does_a_blind_transfer_to_exten_with_api(context, firstname, lastna
 
 
 @when('"{firstname} {lastname}" does a blind transfer to "{exten}@{exten_context}" with timeout {timeout} using API')
-def when_user_does_a_blind_transfer_to_exten_with_timeout_using_api(context, firstname, lastname, exten, exten_context, timeout):
+def when_user_does_a_blind_transfer_with_timeout_using_api(context, firstname, lastname, exten, exten_context, timeout):
     context_name = context.helpers.context.get_by(label=exten_context)['name']
     confd_user = context.helpers.confd_user.get_by(firstname=firstname, lastname=lastname)
     initiator_call = context.helpers.call.get_by(user_uuid=confd_user['uuid'])
@@ -477,7 +477,7 @@ def then_user_has_no_call_recording(context, firstname, lastname):
 
 @then('"{firstname_src} {lastname_src}" has a call recording with "{firstname_dst} {lastname_dst}"')
 @then('"{firstname_src} {lastname_src}" has {count} call recordings with "{firstname_dst} {lastname_dst}"')
-def then_user_src_has_n_calls_recording_with_user_dst(context, firstname_src, lastname_src, firstname_dst, lastname_dst, count=1):
+def then_user_has_call_recordings_with_user(context, firstname_src, lastname_src, firstname_dst, lastname_dst, count=1):
     user_src = context.helpers.confd_user.get_by(firstname=firstname_src, lastname=lastname_src)
     user_dst = context.helpers.confd_user.get_by(firstname=firstname_dst, lastname=lastname_dst)
     cdr = context.call_logd_client.cdr.list(user_uuid=user_src['uuid'])['items']
@@ -530,10 +530,10 @@ def then_user_call_recording_is(context, firstname, lastname, status):
     until.assert_(status_matches, tries=4, interval=0.25)
 
 
-@given('"{firstname} {lastname}" has a "{fallback_name}" fallback to user "{destination_firstname} {destination_lastname}"')
-def given_user_has_a_fallback_to_user(context, firstname, lastname, fallback_name, destination_firstname, destination_lastname):
+@given('"{firstname} {lastname}" has a "{fallback_name}" fallback to user "{dst_firstname} {dst_lastname}"')
+def given_user_has_a_fallback_to_user(context, firstname, lastname, fallback_name, dst_firstname, dst_lastname):
     confd_user = context.helpers.confd_user.get_by(firstname=firstname, lastname=lastname)
-    dst_user = context.helpers.confd_user.get_by(firstname=destination_firstname, lastname=destination_lastname)
+    dst_user = context.helpers.confd_user.get_by(firstname=dst_firstname, lastname=dst_lastname)
     dst_name = f"{fallback_name}_destination"
     fallback = {dst_name: {'type': 'user', 'user_id': dst_user['id']}}
     context.helpers.confd_user.update_fallback(confd_user, fallback)

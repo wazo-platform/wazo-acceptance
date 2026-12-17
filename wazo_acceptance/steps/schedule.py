@@ -59,7 +59,7 @@ def given_i_have_a_schedule_in_timezone_with_the_following_schedules(context, na
 
 
 @given('I have a schedule "{name}" in "{timezone}" with the following schedules towards user "{firstname} {lastname}":')
-def given_i_have_a_schedule_in_timezone_towards_a_user_with_the_following_schedules(context, name, timezone, firstname, lastname):
+def given_i_have_a_schedule_in_timezone_towards_a_user(context, name, timezone, firstname, lastname):
     confd_user = context.helpers.confd_user.get_by(firstname=firstname, lastname=lastname)
     destination = {'type': 'user', 'user_id': confd_user['id']}
     context.helpers.schedule.create(_table_to_body(context, name, timezone, context.table, destination))
