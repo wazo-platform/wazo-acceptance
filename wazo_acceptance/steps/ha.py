@@ -136,8 +136,8 @@ def then_i_wait_until_services_are_ready_on_instance(context, instance):
     until.assert_(confd_is_ready, timeout=90)
 
 
-@when('I initialize wazo-sync on "{instance_master}" to "{instance_slave}"')
-def when_i_initialize_xivo_sync_on_instance(context, instance_master, instance_slave):
+@when('I initialize wazo-sync from "{instance_master}" to "{instance_slave}"')
+def when_i_initialize_wazo_sync_from_master_to_slave(context, instance_master, instance_slave):
     master_context = getattr(context.instances, instance_master)
     slave_context = getattr(context.instances, instance_slave)
     password = slave_context.wazo_config['system_password']

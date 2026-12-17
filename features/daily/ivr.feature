@@ -4,7 +4,7 @@ Feature: IVR
     Given there are telephony users with infos:
       | firstname | lastname | exten | context |
       | Jake      | Gittes   | 1801  | default |
-    Given there are IVR with infos:
+    Given there are IVRs with infos:
       | name | menu_sound | timeout | max_tries |
       | ivr1 | beep       | 10      | 1         |
     Given the IVR "ivr1" choices are:

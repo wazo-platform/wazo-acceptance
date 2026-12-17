@@ -231,9 +231,9 @@ def when_chan_test_hangs_up_channel_with_id(context, channel_id):
     context.helpers.asterisk.send_to_asterisk_cli(cmd)
 
 
-@when('incoming call received from "{incall_name}" to "{exten}@{exten_context}"')
-@when('incoming call received from "{incall_name}" to "{exten}@{exten_context}" with callerid "{callerid}"')
-def when_incoming_call_received_from_name_to_exten(context, incall_name, exten, exten_context, callerid=None):
+@when('an incoming call is received from "{incall_name}" to "{exten}@{exten_context}"')
+@when('an incoming call is received from "{incall_name}" to "{exten}@{exten_context}" with caller ID "{callerid}"')
+def when_an_incoming_call_is_received(context, incall_name, exten, exten_context, callerid=None):
     context_name = context.helpers.context.get_by(label=exten_context)['name']
     body = {'context': context_name}
     trunk = context.helpers.trunk.create(body)

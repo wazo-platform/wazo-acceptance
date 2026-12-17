@@ -38,7 +38,7 @@ Feature: High availability
     Given the file "/root/.ssh/xivo_id_rsa" does not exist on "master"
     Given the file "/root/.ssh/xivo_id_rsa.pub" does not exist on "master"
     Given the file "/root/.ssh/authorized_keys" does not contain "XiVO HA" on "slave"
-    When I initialize wazo-sync on "master" to "slave"
+    When I initialize wazo-sync from "master" to "slave"
     Then the file "/root/.ssh/xivo_id_rsa" exists on "master"
     Then the file "/root/.ssh/xivo_id_rsa.pub" exists on "master"
     Then the file "/root/.ssh/authorized_keys" contains "XiVO HA" on "slave"

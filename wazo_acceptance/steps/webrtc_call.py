@@ -7,8 +7,8 @@ from behave import then, when
 from hamcrest import assert_that, equal_to
 
 
-@when('a webrtc endpoint calls sip one:')
-def when_a_webrtc_endpoint_calls_sip_one(context):
+@when('a WebRTC endpoint calls a SIP endpoint:')
+def when_a_webrtc_endpoint_calls_a_sip_endpoint(context):
 
     def _call(caller, dial, callee, ring_time=10):
         caller_phone = context.webrtc
@@ -22,8 +22,8 @@ def when_a_webrtc_endpoint_calls_sip_one(context):
         _call(**call_info.as_dict())
 
 
-@then('webrtc channel uses following codecs:')
-def then_webrtc_channel_uses_following_codecs(context):
+@then('the WebRTC channel uses the following codecs:')
+def then_the_webrtc_channel_uses_the_following_codecs(context):
     context.table.require_columns(
         ['asterisk_codec', 'direct_client_codec', 'sbc_client_codec'],
     )

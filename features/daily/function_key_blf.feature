@@ -15,9 +15,9 @@ Feature: Function Key BLF
     When "BLFMan Forward" enables forwarding on no-answer to "1234"
     When "BLFMan Forward" enables unconditional forwarding to "5678"
     When "BLFMan Forward" enables forwarding on busy to "9012"
-    Then "BLFMan Forward" has all forwards hints enabled
+    Then "BLFMan Forward" has all forward hints enabled
     When "BLFMan Forward" disables all forwards
-    Then "BLFMan Forward" has all forwards hints disabled
+    Then "BLFMan Forward" has all forward hints disabled
 
     When "BLFMan Forward" enables forwarding on no-answer to "4321"
     Then "BLFMan Forward" has function key "1" hint enabled

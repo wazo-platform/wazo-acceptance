@@ -27,6 +27,6 @@ def then_queue_log_contains_1_2_events_for_queue_3(context, expected_count, even
     assert actual_count == expected_count, f'expected {repr(expected_count)}, got {repr(actual_count)}'
 
 
-@then('the command wazo-stat did not return any error')
-def then_command_wazo_stat_did_not_return_any_error(context):
+@then('the command wazo-stat returns no error')
+def then_the_command_wazo_stat_returns_no_error(context):
     assert context.wazo_stat_result == 0, f"wazo-stat return code was {context.wazo_stat_result}"

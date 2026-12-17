@@ -30,7 +30,7 @@ Feature: Call Generation
       | James     | Bond     | 1101  | default |
       | Tiffany   | Case     | 1102  | default |
       | Pussy     | Galore   | 1103  | default |
-    Given "James Bond" has a 5 seconds ringing time
+    Given "James Bond" has a ringing time of 5 seconds
     Given "James Bond" has a "noanswer" fallback to user "Pussy Galore"
     When "Tiffany Case" calls "1101"
     Then "James Bond" is ringing
@@ -116,7 +116,7 @@ Feature: Call Generation
       | Mister    | Meeseeks | 1003  | default |
     Given "Rick Sanchez" calls "1002"
     Given "Morty Smith" answers
-    When "Morty Smith" does a blind transfer to "1003@default" with timeout 3 using API
+    When "Morty Smith" does a blind transfer to "1003@default" with timeout 3 using the API
     Then "Mister Meeseeks" is ringing
     When I wait 4 seconds
     Then "Mister Meeseeks" is hung up

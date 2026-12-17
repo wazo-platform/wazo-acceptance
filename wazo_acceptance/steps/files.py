@@ -41,8 +41,8 @@ def given_there_are_backup_files(context):
         )
 
 
-@then('backup files successfully rotated')
-def then_backup_files_successfully_rotated(context):
+@then('the backup files are rotated')
+def then_the_backup_files_are_rotated(context):
     rotated_files = [
         os.path.join(BACKUP_DIR, 'data.tgz.{num}'),
         os.path.join(BACKUP_DIR, 'db.tgz.{num}'),
@@ -195,8 +195,8 @@ def given_user_has_no_call_recording(context, firstname, lastname):
     context.ssh_client.check_call(command)
 
 
-@then('autoprov endpoint language should be correctly configured as "{expected_language}"')
-def then_the_autoprov_language_is_setup_correctly(context, expected_language):
+@then('the autoprov endpoint language is "{expected_language}"')
+def then_the_autoprov_endpoint_language_is(context, expected_language):
     file_content = context.remote_sysutils.get_content_file(AUTOPROV_WIZARD_FILE)
     language_setting = f'language = {expected_language}'
     assert_that(file_content, contains_string(language_setting))

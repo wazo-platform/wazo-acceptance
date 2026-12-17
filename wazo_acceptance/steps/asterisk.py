@@ -101,8 +101,8 @@ def _get_hints_state(context, prefix_exten):
     return hint['StatusText']
 
 
-@then('"{firstname} {lastname}" has all forwards hints enabled')
-def then_the_user_has_all_forwards_hints_enabled(context, firstname, lastname):
+@then('"{firstname} {lastname}" has all forward hints enabled')
+def then_the_user_has_all_forward_hints_enabled(context, firstname, lastname):
     confd_user = context.helpers.confd_user.get_by(
         firstname=firstname,
         lastname=lastname,
@@ -113,8 +113,8 @@ def then_the_user_has_all_forwards_hints_enabled(context, firstname, lastname):
         until.true(_assert_inuse_hints_state, context, prefix_exten, tries=10)
 
 
-@then('"{firstname} {lastname}" has all forwards hints disabled')
-def then_the_user_has_all_forwards_hints_disabled(context, firstname, lastname):
+@then('"{firstname} {lastname}" has all forward hints disabled')
+def then_the_user_has_all_forward_hints_disabled(context, firstname, lastname):
     confd_user = context.helpers.confd_user.get_by(
         firstname=firstname,
         lastname=lastname,

@@ -21,5 +21,5 @@ Feature: Line
       | User      | SIP      | 1801  | default | sip      |                    | yes        |
       | User      | Custom   | 1802  | default | custom   | Local/1801@default | no         |
     Given there is an incall "1802@from-extern" to the user "User Custom"
-    When incoming call received from "incall" to "1802@from-extern"
+    When an incoming call is received from "incall" to "1802@from-extern"
     Then "User SIP" is ringing

@@ -14,9 +14,9 @@ def given_there_are_agents_with_infos(context):
         context.helpers.agent.create(body)
 
 
-@given('agent "{number}" is logged')
-@when('I log agent "{number}" from API')
-def step_agent_is_logged(context, number):
+@given('agent "{number}" is logged in')
+@when('I log in agent "{number}" using the API')
+def step_agent_is_logged_in(context, number):
     user = context.helpers.agent.get_by(number=number)['users'][0]
     user = context.confd_client.users.get(user)
     exten = user['lines'][0]['extensions'][0]['exten']
@@ -29,8 +29,8 @@ def step_agent_is_logged(context, number):
         context.agentd_client.agents.login_agent_by_number(number, exten, exten_context)
 
 
-@when('I unlog agent "{number}" from API')
-def when_agent_is_unlogged(context, number):
+@when('I log out agent "{number}" using the API')
+def when_i_log_out_agent_using_the_api(context, number):
     expected_event = {
         'status': 'logged_out',
     }
@@ -43,24 +43,24 @@ def given_no_queue_log_for_agent_1(context, agent_number):
     context.ssh_client.check_call(['queue-log-clear-one-agent.sh', agent_number])
 
 
-@when('I log agent "{number}" from phone')
-def when_i_log_agent_from_the_phone(context, number):
+@when('I log in agent "{number}" from the phone')
+def when_i_log_in_agent_from_the_phone(context, number):
     user = context.helpers.agent.get_by(number=number)['users'][0]
     tracking_id = "{} {}".format(user['firstname'], user['lastname'])
     phone = context.phone_register.get_phone(tracking_id)
     phone.call(f'*31{number}')
 
 
-@when('I unlog agent "{number}" from phone')
-def when_i_unlog_agent_from_the_phone(context, number):
+@when('I log out agent "{number}" from the phone')
+def when_i_log_out_agent_from_the_phone(context, number):
     user = context.helpers.agent.get_by(number=number)['users'][0]
     tracking_id = "{} {}".format(user['firstname'], user['lastname'])
     phone = context.phone_register.get_phone(tracking_id)
     phone.call(f'*32{number}')
 
 
-@when('I toggle agent "{number}" status from phone')
-def when_i_toggle_agent_status_from_the_phone(context, number):
+@when('I toggle the status of agent "{number}" from the phone')
+def when_i_toggle_the_status_of_agent_from_the_phone(context, number):
     user = context.helpers.agent.get_by(number=number)['users'][0]
     tracking_id = "{} {}".format(user['firstname'], user['lastname'])
     phone = context.phone_register.get_phone(tracking_id)
@@ -77,14 +77,14 @@ def when_i_unpause_agent_1(context, number):
     context.agentd_client.agents.unpause_agent_by_number(number)
 
 
-@then('the agent "{number}" is logged')
-def then_the_agent_is_logged(context, number):
+@then('the agent "{number}" is logged in')
+def then_the_agent_is_logged_in(context, number):
     logged = context.agentd_client.agents.get_agent_status_by_number(number).logged
     assert_that(logged)
 
 
-@then('the agent "{number}" is not logged')
-def then_the_agent_is_not_logged(context, number):
+@then('the agent "{number}" is not logged in')
+def then_the_agent_is_not_logged_in(context, number):
     logged = context.agentd_client.agents.get_agent_status_by_number(number).logged
     assert_that(not_(logged))
 

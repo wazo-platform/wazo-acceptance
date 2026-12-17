@@ -73,8 +73,8 @@ def given_i_have_a_schedule_in_timezone_towards_a_user(context, name, timezone, 
     )
 
 
-@given('I have a schedule "{name}" associated to incall "{exten}@{exten_context}"')
-def given_i_have_a_schedule_associated_to_incall(context, name, exten, exten_context):
+@given('the incall "{exten}@{exten_context}" has the schedule "{name}"')
+def given_the_incall_has_the_schedule(context, exten, exten_context, name):
     context_name = context.helpers.context.get_by(label=exten_context)['name']
     extension = context.helpers.extension.get_by(exten=exten, context=context_name)
     schedule = context.helpers.schedule.get_by(name=name)

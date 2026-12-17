@@ -18,7 +18,7 @@ Feature: Call transfer
 
     When "User A" answers
     When I wait 1 seconds for the call processing
-    When "User A" does a blind transfer to "1802@default" with API
+    When "User A" does a blind transfer to "1802@default" using the API
     When I wait 3 seconds for wazo-calld load to drop
     Then "User B" is ringing
 
@@ -30,7 +30,7 @@ Feature: Call transfer
 
     When "User A" answers
     When I wait 1 seconds for the call processing
-    When "User A" does a blind transfer to "1804@default" with API
+    When "User A" does a blind transfer to "1804@default" using the API
     When I wait 3 seconds for wazo-calld load to drop
     Then "User D" is ringing
 
@@ -58,23 +58,23 @@ Feature: Call transfer
       | name     | slots_start | slots_end | exten | context |
       | parking1 | 1851        | 1851      | 1850  | default |
 
-    When incoming call received from "incall" to "3801@from-extern"
+    When an incoming call is received from "incall" to "3801@from-extern"
     When I wait 2 seconds for the call processing
     Then "User A" is ringing
 
     When "User A" answers
     When I wait 1 seconds for the call processing
-    When "User A" does an attended transfer to "1802@default" with API
+    When "User A" does an attended transfer to "1802@default" using the API
     Then "User A" is talking
     Then "incall" is holding
     Then "User B" is ringing
 
-    When "User A" cancels the transfer with API
+    When "User A" cancels the transfer using the API
     Then "User A" is talking
     Then "incall" is talking
     Then "User B" is hung up
 
-    When "User A" does an attended transfer to "1802@default" with API
+    When "User A" does an attended transfer to "1802@default" using the API
     Then "User A" is talking
     Then "incall" is holding
     Then "User B" is ringing
@@ -90,8 +90,8 @@ Feature: Call transfer
     Then "User B" is hung up
 
     When I wait 0.5 seconds for the transfer lock release
-    When "User A" does an attended transfer to "1850@default" with API
-    When "User A" completes the transfer with API
+    When "User A" does an attended transfer to "1850@default" using the API
+    When "User A" completes the transfer using the API
     Then "User A" is hung up
     Then "incall" is talking
     Then "User B" is hung up
@@ -101,13 +101,13 @@ Feature: Call transfer
     Then "User A" is talking
     Then "incall" is talking
 
-    When "User A" does an attended transfer to "1802@default" with API
+    When "User A" does an attended transfer to "1802@default" using the API
     When "User B" answers
     Then "User A" is talking
     Then "incall" is talking
     Then "User B" is talking
 
-    When "User A" completes the transfer with API
+    When "User A" completes the transfer using the API
     Then "User A" is hung up
     Then "incall" is talking
     Then "User B" is talking
@@ -122,10 +122,10 @@ Feature: Call transfer
     Then "User B" is ringing
     When "User B" answers
     When I wait 1 seconds for the call processing
-    When "User B" does an attended transfer to "1803@default" with API
+    When "User B" does an attended transfer to "1803@default" using the API
     Then "User C" is ringing
     When "User C" answers
-    When "User B" completes the transfer with API
+    When "User B" completes the transfer using the API
     Then "User B" is hung up
     Then "User A" is talking
     Then "User C" is talking

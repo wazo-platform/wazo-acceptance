@@ -4,8 +4,8 @@
 from behave import given
 
 
-@given('there are IVR with infos:')
-def given_there_are_ivr_with_infos(context):
+@given('there are IVRs with infos:')
+def given_there_are_ivrs_with_infos(context):
     for row in context.table:
         body = row.as_dict()
         context.helpers.ivr.create(body)

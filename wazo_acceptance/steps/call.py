@@ -53,8 +53,8 @@ def when_firstname_lastname_relocates_their_call_to_their_contact_number(context
         )
 
 
-@then('"{firstname} {lastname}" is talking to "{caller_id}" from API')
-def then_firstname_lastname_is_talking_to_caller_id_from_api(context, firstname, lastname, caller_id):
+@then('"{firstname} {lastname}" is talking to "{caller_id}" according to the API')
+def then_firstname_lastname_is_talking_to_caller_id_according_to_the_api(context, firstname, lastname, caller_id):
     tracking_id = f"{firstname} {lastname}"
     token = context.helpers.token.get(tracking_id)['token']
     with context.helpers.utils.set_token(context.calld_client, token):

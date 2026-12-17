@@ -286,8 +286,8 @@ def then_user_has_no_unconditional_forward(context, firstname, lastname, forward
     assert_that(forward['enabled'], is_(False))
 
 
-@when('"{firstname} {lastname}" does a blind transfer to "{exten}@{exten_context}" with API')
-def when_user_does_a_blind_transfer_to_exten_with_api(context, firstname, lastname, exten, exten_context):
+@when('"{firstname} {lastname}" does a blind transfer to "{exten}@{exten_context}" using the API')
+def when_user_does_a_blind_transfer_to_exten_using_the_api(context, firstname, lastname, exten, exten_context):
     context_name = context.helpers.context.get_by(label=exten_context)['name']
     confd_user = context.helpers.confd_user.get_by(
         firstname=firstname,
@@ -304,9 +304,9 @@ def when_user_does_a_blind_transfer_to_exten_with_api(context, firstname, lastna
     )
 
 
-@when('"{firstname} {lastname}" does a blind transfer to "{exten}@{exten_context}" with timeout {timeout} using API')
-def when_user_does_a_blind_transfer_with_timeout_using_api(context, firstname, lastname, exten, exten_context, timeout):
-    context_name = context.helpers.context.get_by(label=exten_context)['name']
+@when('"{firstname} {lastname}" does a blind transfer to "{exten}@{exten_ctx}" with timeout {timeout} using the API')
+def when_user_does_a_blind_transfer_with_timeout(context, firstname, lastname, exten, exten_ctx, timeout):
+    context_name = context.helpers.context.get_by(label=exten_ctx)['name']
     confd_user = context.helpers.confd_user.get_by(
         firstname=firstname,
         lastname=lastname,
@@ -343,8 +343,8 @@ def then_my_import_result_matches(context, line_number):
     raise AssertionError('Line number not matched')
 
 
-@when('"{firstname} {lastname}" does an attended transfer to "{exten}@{exten_context}" with API')
-def when_user_does_an_attended_transfer_to_exten_with_api(context, firstname, lastname, exten, exten_context):
+@when('"{firstname} {lastname}" does an attended transfer to "{exten}@{exten_context}" using the API')
+def when_user_does_an_attended_transfer_to_exten_using_the_api(context, firstname, lastname, exten, exten_context):
     context_name = context.helpers.context.get_by(label=exten_context)['name']
     confd_user = context.helpers.confd_user.get_by(
         firstname=firstname,
@@ -362,14 +362,14 @@ def when_user_does_an_attended_transfer_to_exten_with_api(context, firstname, la
     context.transfer_id = transfer['id']
 
 
-@when('"{firstname} {lastname}" cancels the transfer with API')
-def when_user_cancels_the_transfer_with_api(context, firstname, lastname):
+@when('"{firstname} {lastname}" cancels the transfer using the API')
+def when_user_cancels_the_transfer_using_the_api(context, firstname, lastname):
     # NOTE: Use a user token to GET /users/me/transfers OR implement GET /transfers
     context.calld_client.transfers.cancel_transfer(context.transfer_id)
 
 
-@when('"{firstname} {lastname}" completes the transfer with API')
-def when_user_completes_the_transfer_with_api(context, firstname, lastname):
+@when('"{firstname} {lastname}" completes the transfer using the API')
+def when_user_completes_the_transfer_using_the_api(context, firstname, lastname):
     # NOTE: Use a user token to GET /users/me/transfers OR implement GET /transfers
     context.calld_client.transfers.complete_transfer(context.transfer_id)
 
@@ -644,8 +644,8 @@ def given_user_has_a_fallback_to_user(context, firstname, lastname, fallback_nam
     context.helpers.confd_user.update_fallback(confd_user, fallback)
 
 
-@given('"{firstname} {lastname}" has a {seconds} seconds ringing time')
-def given_user_has_x_seconds_ringing_time(context, firstname, lastname, seconds):
+@given('"{firstname} {lastname}" has a ringing time of {seconds} seconds')
+def given_user_has_a_ringing_time_of_x_seconds(context, firstname, lastname, seconds):
     confd_user = context.helpers.confd_user.get_by(
         firstname=firstname,
         lastname=lastname,

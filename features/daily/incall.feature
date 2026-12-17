@@ -13,7 +13,7 @@ Feature: Incalls
       | firstname | lastname | exten | context | with_phone |
       | User      | 01       | 1801  | default | yes        |
     Given there is an incall "1000@from-extern" to DISA redirected to "default" with pin "42"
-    When incoming call received from "incall" to "1000@from-extern"
+    When an incoming call is received from "incall" to "1000@from-extern"
     When I wait 3 seconds for the call processing
     When "incall" sends DTMF "4"
     When "incall" sends DTMF "2"

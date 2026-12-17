@@ -1,4 +1,4 @@
-# Copyright 2013-2024 The Wazo Authors  (see the AUTHORS file)
+# Copyright 2013-2026 The Wazo Authors  (see the AUTHORS file)
 # SPDX-License-Identifier: GPL-3.0-or-later
 
 from behave import given, when
@@ -9,8 +9,8 @@ BACKUP_MANAGER = 'wazo-backup-manager'
 SERVER_PATH = '/tmp'
 
 
-@given('the backup manager asset is copied on the server')
-def given_the_backup_manager_asset_is_copied_on_the_server(context):
+@given('the backup manager asset is copied to the server')
+def given_the_backup_manager_asset_is_copied_to_the_server(context):
     context.helpers.asset.copy_asset_to_server(BACKUP_MANAGER, SERVER_PATH)
 
 

@@ -50,7 +50,7 @@ def when_i_wait_until_call_with_caller_id_name_to_be_over(context, cid_name):
 @when('I wait {seconds} seconds to play message')
 @when('I wait {seconds} seconds to simulate call center')
 @when('I wait {seconds} seconds until the wrapup completes')
-@when('I wait {seconds} seconds while being logged on')
+@when('I wait {seconds} seconds while logged in')
 @when('I wait {seconds} seconds')
 def when_i_wait_n_seconds(context, seconds):
     _sleep(seconds)
