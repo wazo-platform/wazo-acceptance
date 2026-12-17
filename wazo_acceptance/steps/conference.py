@@ -19,7 +19,7 @@ def given_there_are_conference_rooms(context):
 
 
 @when('the user lists conference rooms using wazo-dird')
-def when_user_list_conference_rooms(context):
+def when_the_user_lists_conference_rooms(context):
     token = context.helpers.token.create(context.username, context.password)['token']
     backend = 'conference'
     response = context.dird_client.directories.list_sources(

@@ -1,4 +1,4 @@
-# Copyright 2019-2025 The Wazo Authors  (see the AUTHORS file)
+# Copyright 2019-2026 The Wazo Authors  (see the AUTHORS file)
 # SPDX-License-Identifier: GPL-3.0-or-later
 
 from behave import given
@@ -35,7 +35,7 @@ def given_there_are_telephony_groups_with_infos(context):
 
 
 @given('the telephony group "{label}" has users:')
-def given_the_telephony_group_have_user(context, label):
+def given_the_telephony_group_has_users(context, label):
     context.table.require_columns(['firstname', 'lastname'])
     user_members = []
     group = context.helpers.confd_group.get_by(label=label)
@@ -53,7 +53,7 @@ def given_the_telephony_group_have_user(context, label):
 
 
 @given('the telephony group "{label}" has extensions:')
-def given_the_telephony_group_have_extensions(context, label):
+def given_the_telephony_group_has_extensions(context, label):
     context.table.require_columns(['context', 'exten'])
     extension_members = []
     group = context.helpers.confd_group.get_by(label=label)

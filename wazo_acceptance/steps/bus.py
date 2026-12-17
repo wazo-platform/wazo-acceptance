@@ -37,7 +37,7 @@ def then_i_receive_a_message(context, event_name):
 
 
 @then('I receive a "{event_name}" event with data:')
-def then_i_receive_a_event_on_queue(context, event_name):
+def then_i_receive_an_event_with_data(context, event_name):
 
     def event_match():
         event = context.helpers.bus.pop_received_event()
@@ -73,7 +73,7 @@ def then_i_receive_a_messagewaiting_event(context, nb_msg, mailbox, mb_context):
 
 
 @then('I receive a "{event_name}" event with "{wrapper}" data:')
-def then_i_receive_a_event_with_wrapper_on_queue(context, event_name, wrapper):
+def then_i_receive_an_event_with_wrapper_data(context, event_name, wrapper):
     event = context.helpers.bus.pop_received_event()
     assert_that(event, has_entries(name=event_name, data=has_key(wrapper)))
     result = _flatten_nested_dict(event['data'][wrapper])

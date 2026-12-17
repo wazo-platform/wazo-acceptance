@@ -7,7 +7,7 @@ from wazo_test_helpers import until
 
 
 @given('there are applications with infos:')
-def given_there_are_application_with_info(context):
+def given_there_are_applications_with_infos(context):
     for row in context.table:
         config = row.as_dict()
 

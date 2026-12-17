@@ -29,7 +29,7 @@ def when_generate_core_dump(context):
 
 
 @then('there is a core dump file with a distinctive name')
-def then_there_should_by_a_file(context):
+def then_there_is_a_core_dump_file(context):
     assert_that(context.pid, is_not(empty()))
     assert_that(context.epoch, is_not(empty()))
 

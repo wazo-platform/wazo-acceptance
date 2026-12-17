@@ -5,7 +5,7 @@ from behave import given
 
 
 @given('there are pickups:')
-def given_there_are_pickup(context):
+def given_there_are_pickups(context):
     for row in context.table:
         data = row.as_dict()
         pickup_args = {'name': data['name']}
