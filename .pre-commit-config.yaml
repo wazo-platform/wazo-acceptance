@@ -6,6 +6,10 @@ repos:
       - id: flake8
         # Required to make flake8 read from pyproject.toml for now :(
         additional_dependencies: ["flake8-pyproject"]
+  - repo: https://github.com/psf/black
+    rev: 26.5.1
+    hooks:
+      - id: black
   # Automatically update to modern python (as modern as allowed by your Python version)
   - repo: https://github.com/asottile/pyupgrade
     rev: v3.15.0
