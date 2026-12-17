@@ -1,4 +1,4 @@
-# Copyright 2013-2025 The Wazo Authors  (see the AUTHORS file)
+# Copyright 2013-2026 The Wazo Authors  (see the AUTHORS file)
 # SPDX-License-Identifier: GPL-3.0-or-later
 
 from __future__ import annotations
@@ -18,6 +18,7 @@ logger = logging.getLogger(__name__)
 
 class Instances:
     """Container for InstanceContext. Each attribute is an InstanceContext"""
+
     pass
 
 
@@ -61,12 +62,19 @@ def after_scenario(context: Context, scenario: Scenario) -> None:
 
 
 def initialize(context: Context) -> None:
-    config = load_config(config_dir=context.config.userdata.get('acceptance_config_dir'))
+    config = load_config(
+        config_dir=context.config.userdata.get('acceptance_config_dir'),
+    )
     wazo_setup_logging(config['log_file'], debug=config['debug']['global'])
     debug.setup_logging(config['log_file'], config['debug'])
 
     if config['instances'].get('default'):
-        set_wazo_instance(context, 'default', config['instances']['default'], config['debug'])
+        set_wazo_instance(
+            context,
+            'default',
+            config['instances']['default'],
+            config['debug'],
+        )
     set_wazo_instances(context, config['instances'], config['debug'])
 
 
@@ -74,7 +82,12 @@ def set_wazo_instances(context: Context, instances_config, debug_config) -> None
     context.instances = Instances()
     for instance_name, instance_config in instances_config.items():
         instance_context = InstanceContext(context)
-        set_wazo_instance(instance_context, instance_name, instance_config, debug_config)
+        set_wazo_instance(
+            instance_context,
+            instance_name,
+            instance_config,
+            debug_config,
+        )
         setattr(context.instances, instance_name, instance_context)
 
 

@@ -12,17 +12,15 @@ def when_a_message_is_left_on_voicemail(context, vm_number, vm_context, cid_name
     context_name = context.helpers.context.get_by(label=vm_context)['name']
     # start the call to the voicemail
     context.helpers.asterisk.send_to_asterisk_cli(
-        f'test newid leavevm *97{vm_number} {context_name} 555 {cid_name} SIP'
+        f'test newid leavevm *97{vm_number} {context_name} 555 {cid_name} SIP',
     )
     # press '#' to leave a message right away
     time.sleep(2)
-    context.helpers.asterisk.send_to_asterisk_cli(
-        'test dtmf SIP/auto-leavevm #'
-    )
+    context.helpers.asterisk.send_to_asterisk_cli('test dtmf SIP/auto-leavevm #')
     # hangup after leaving a small message
     time.sleep(2)
     context.helpers.asterisk.send_to_asterisk_cli(
-        'channel request hangup SIP/auto-leavevm'
+        'channel request hangup SIP/auto-leavevm',
     )
 
 
@@ -31,22 +29,18 @@ def when_a_message_is_checked_and_kept_on_voicemail(context, vm_number, vm_conte
     context_name = context.helpers.context.get_by(label=vm_context)['name']
     # start the call to the voicemail
     context.helpers.asterisk.send_to_asterisk_cli(
-        f'test newid checkvm *99{vm_number} {context_name} 555 Test SIP'
+        f'test newid checkvm *99{vm_number} {context_name} 555 Test SIP',
     )
     # press '1' to listen to first message
     time.sleep(2)
-    context.helpers.asterisk.send_to_asterisk_cli(
-        'test dtmf SIP/auto-checkvm 1'
-    )
+    context.helpers.asterisk.send_to_asterisk_cli('test dtmf SIP/auto-checkvm 1')
     # press '1' to skip announce
     time.sleep(1)
-    context.helpers.asterisk.send_to_asterisk_cli(
-        'test dtmf SIP/auto-checkvm 1'
-    )
+    context.helpers.asterisk.send_to_asterisk_cli('test dtmf SIP/auto-checkvm 1')
     # hangup after hearing the message
     time.sleep(2)
     context.helpers.asterisk.send_to_asterisk_cli(
-        'channel request hangup SIP/auto-checkvm'
+        'channel request hangup SIP/auto-checkvm',
     )
 
 
@@ -55,27 +49,21 @@ def when_a_message_is_checked_and_deleted_on_voicemail(context, vm_number, vm_co
     context_name = context.helpers.context.get_by(label=vm_context)['name']
     # start the call to the voicemail
     context.helpers.asterisk.send_to_asterisk_cli(
-        f'test newid checkvm *99{vm_number} {context_name} 555 Test SIP'
+        f'test newid checkvm *99{vm_number} {context_name} 555 Test SIP',
     )
     # press '1' to listen to first message
     time.sleep(2)
-    context.helpers.asterisk.send_to_asterisk_cli(
-        'test dtmf SIP/auto-checkvm 1'
-    )
+    context.helpers.asterisk.send_to_asterisk_cli('test dtmf SIP/auto-checkvm 1')
     # press '1' to skip announce
     time.sleep(1)
-    context.helpers.asterisk.send_to_asterisk_cli(
-        'test dtmf SIP/auto-checkvm 1'
-    )
+    context.helpers.asterisk.send_to_asterisk_cli('test dtmf SIP/auto-checkvm 1')
     # press '7' to delete the message
     time.sleep(1)
-    context.helpers.asterisk.send_to_asterisk_cli(
-        'test dtmf SIP/auto-checkvm 7'
-    )
+    context.helpers.asterisk.send_to_asterisk_cli('test dtmf SIP/auto-checkvm 7')
     # hangup
     time.sleep(1)
     context.helpers.asterisk.send_to_asterisk_cli(
-        'channel request hangup SIP/auto-checkvm'
+        'channel request hangup SIP/auto-checkvm',
     )
 
 
@@ -85,8 +73,10 @@ def then_there_is_the_following_messages_in_voicemail(context, vm_number, vm_con
     vm_conf = context.confd_client.voicemails.list(
         number=vm_number,
         context=context_name,
-        recurse=True
-    )['items'][0]
+        recurse=True,
+    )[
+        'items'
+    ][0]
     voicemail = context.calld_client.voicemails.get_voicemail(vm_conf['id'])
     messages = _flatten_voicemail_messages(voicemail)
     expected_messages = [has_entries(row.as_dict()) for row in context.table]
@@ -99,8 +89,10 @@ def then_there_is_no_message_in_voicemail(context, vm_number, vm_context):
     vm_conf = context.confd_client.voicemails.list(
         number=vm_number,
         context=context_name,
-        recurse=True
-    )['items'][0]
+        recurse=True,
+    )[
+        'items'
+    ][0]
     voicemail = context.calld_client.voicemails.get_voicemail(vm_conf['id'])
     messages = _flatten_voicemail_messages(voicemail)
     assert_that(messages, empty())

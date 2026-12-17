@@ -1,4 +1,4 @@
-# Copyright 2019-2023 The Wazo Authors  (see the AUTHORS file)
+# Copyright 2019-2026 The Wazo Authors  (see the AUTHORS file)
 # SPDX-License-Identifier: GPL-3.0-or-later
 
 
@@ -10,7 +10,10 @@ class QueueSkillRule:
 
     def create(self, body):
         skill_rule = self._confd_client.queue_skill_rules.create(body)
-        self._context.add_cleanup(self._confd_client.queue_skill_rules.delete, skill_rule)
+        self._context.add_cleanup(
+            self._confd_client.queue_skill_rules.delete,
+            skill_rule,
+        )
         return skill_rule
 
     def get_by(self, **kwargs):

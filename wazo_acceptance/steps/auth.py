@@ -30,7 +30,14 @@ def given_i_create_a_mobile_session(context, username, password):
 
 @given('I create a mobile refresh token with username "{username}" password "{password}"')
 def given_i_create_a_refresh_token(context, username, password):
-    result = _create_token(context, username, password, session_type='mobile', access_type='offline', client_id='acceptance')
+    result = _create_token(
+        context,
+        username,
+        password,
+        session_type='mobile',
+        access_type='offline',
+        client_id='acceptance',
+    )
     # Removing the token to avoid the side effect of creating a mobile sesssion
     _revoke_token(context, result['token'])
 
@@ -50,7 +57,7 @@ def _create_token(context, username, password, **kwargs):
     auth = AuthClient(
         username=username,
         password=password,
-        **context.wazo_config['auth']
+        **context.wazo_config['auth'],
     )
     return auth.token.new(**kwargs)
 

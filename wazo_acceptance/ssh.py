@@ -1,4 +1,4 @@
-# Copyright 2013-2025 The Wazo Authors  (see the AUTHORS file)
+# Copyright 2013-2026 The Wazo Authors  (see the AUTHORS file)
 # SPDX-License-Identifier: GPL-3.0-or-later
 
 from __future__ import annotations
@@ -10,15 +10,19 @@ from subprocess import PIPE, STDOUT
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
+
     class PatchedPopen(subprocess.Popen):
         stdout_result: str
         stderr_result: str
 
 
 SSH_OPTIONS = [
-    '-o', 'PreferredAuthentications=publickey',
-    '-o', 'StrictHostKeyChecking=no',
-    '-o', 'UserKnownHostsFile=/dev/null',
+    '-o',
+    'PreferredAuthentications=publickey',
+    '-o',
+    'StrictHostKeyChecking=no',
+    '-o',
+    'UserKnownHostsFile=/dev/null',
 ]
 logger = logging.getLogger(__name__)
 
@@ -36,9 +40,12 @@ class SSHClient:
         cmd = [f'{path_from}', f'{wazo_ssh}:{path_to}']
         scp_command = [
             'scp',
-            '-o', 'PreferredAuthentications=publickey',
-            '-o', 'StrictHostKeyChecking=no',
-            '-o', 'UserKnownHostsFile=/dev/null',
+            '-o',
+            'PreferredAuthentications=publickey',
+            '-o',
+            'StrictHostKeyChecking=no',
+            '-o',
+            'UserKnownHostsFile=/dev/null',
         ]
         scp_command.extend(cmd)
 
@@ -60,7 +67,7 @@ class SSHClient:
             raise Exception(
                 'Remote command {cmd} returned non-zero exit status {code}'.format(
                     cmd=remote_command,
-                    code=command_result.returncode
+                    code=command_result.returncode,
                 )
             )
         return command_result.returncode
@@ -86,7 +93,11 @@ class SSHClient:
         process = subprocess.Popen(command, *args, **kwargs)
         return process
 
-    def _exec_ssh_command(self, remote_command: str, err_in_out: bool = False) -> PatchedPopen:
+    def _exec_ssh_command(
+        self,
+        remote_command: str,
+        err_in_out: bool = False,
+    ) -> PatchedPopen:
         command = self._format_ssh_command(remote_command)
         stderr = STDOUT if err_in_out else PIPE
         p = subprocess.Popen(

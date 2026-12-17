@@ -11,11 +11,11 @@ def given_there_are_queues(context):
         body = row.as_dict()
         body['options'] = []
         for option in (
-                'option_timeout',
-                'option_maxlen',
-                'option_timeout',
-                'option_joinempty',
-                'option_wrapuptime'
+            'option_timeout',
+            'option_maxlen',
+            'option_timeout',
+            'option_joinempty',
+            'option_wrapuptime',
         ):
             value = body.pop(option, None)
             if value is not None:
@@ -43,8 +43,13 @@ def given_there_are_queues(context):
         if row.get('users'):
             for user_extension in row['users'].split(','):
                 exten, exten_context = user_extension.split('@')
-                context_name = context.helpers.context.get_by(label=exten_context)['name']
-                user = context.helpers.confd_user.get_by(exten=exten, context=context_name)
+                context_name = context.helpers.context.get_by(
+                    label=exten_context,
+                )['name']
+                user = context.helpers.confd_user.get_by(
+                    exten=exten,
+                    context=context_name,
+                )
                 context.helpers.queue.add_user_member(queue, user)
 
         if row.get('schedule'):

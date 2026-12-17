@@ -1,4 +1,4 @@
-# Copyright 2015-2025 The Wazo Authors  (see the AUTHORS file)
+# Copyright 2015-2026 The Wazo Authors  (see the AUTHORS file)
 # SPDX-License-Identifier: GPL-3.0-or-later
 
 import docker
@@ -13,24 +13,40 @@ EXPOSED_PORT = 3000
 
 class WebRTCPhone(Phone):
 
-    def __init__(self, context, browser: Browser, page: Page, sip_username: str, sip_password: str):
+    def __init__(
+        self,
+        context,
+        browser: Browser,
+        page: Page,
+        sip_username: str,
+        sip_password: str,
+    ):
         self.page = page
         self._browser = browser
         self._client = docker.from_env()
         self.sip_username = sip_username
 
-        containers = self._client.containers.list(all=True, filters={'name': CONTAINER_NAME})
+        containers = self._client.containers.list(
+            all=True,
+            filters={'name': CONTAINER_NAME},
+        )
         for container in containers:
             if container.status == 'running':
                 container.kill()
                 # kill is enough, container is started with auto-remove, see below
 
         until.true(
-            function=lambda: len(self._client.containers.list(all=True, filters={'name': CONTAINER_NAME})) == 0,
+            function=lambda: len(
+                self._client.containers.list(
+                    all=True,
+                    filters={'name': CONTAINER_NAME},
+                ),
+            )
+            == 0,
             message="Timeout when waiting for webrtc docker container to stop/remove",
             timeout=10,
             tries=3,
-            interval=1
+            interval=1,
         )
 
         self._phone_container = self._client.containers.run(
@@ -38,7 +54,7 @@ class WebRTCPhone(Phone):
             auto_remove=True,
             detach=True,
             name=CONTAINER_NAME,
-            ports={'3000/tcp': ('127.0.0.1', EXPOSED_PORT)}
+            ports={'3000/tcp': ('127.0.0.1', EXPOSED_PORT)},
         )
 
         def open_page(dst):
@@ -49,19 +65,21 @@ class WebRTCPhone(Phone):
                 return False
 
         until.true(
-            open_page, f"https://{context.wazo_config['wazo_host']}/api/auth/0.1/tokens",
+            open_page,
+            f"https://{context.wazo_config['wazo_host']}/api/auth/0.1/tokens",
             message="Timeout when waiting to open Wazo page to accept self signed certificate",
             timeout=10,
             tries=3,
-            interval=1
+            interval=1,
         )
 
         until.true(
-            open_page, f'http://localhost:{EXPOSED_PORT}',
+            open_page,
+            f'http://localhost:{EXPOSED_PORT}',
             message="Timeout when waiting for WebRTC docker container to start",
             timeout=30,
             tries=5,
-            interval=2
+            interval=2,
         )
 
         self.page.wait_for_selector('#sipServerHost')

@@ -29,7 +29,9 @@ def then_contact_center_stats_for_queue_1(context, queue_name):
 
     queue_id = context.helpers.queue.find_by(name=queue_name)['id']
     queue_stats = context.call_logd_client.queue_statistics.get_by_id(
-        queue_id=queue_id, from_=last_hour.isoformat(), timezone=str(tz)
+        queue_id=queue_id,
+        from_=last_hour.isoformat(),
+        timezone=str(tz),
     )
     total_stats = queue_stats['items'][-1]
 
@@ -83,7 +85,7 @@ def then_contact_center_qos_stats_for_queue_1(context, queue_name):
         queue_id=queue_id,
         from_=last_hour.isoformat(),
         timezone=str(tz),
-        qos_thresholds=','.join(thresholds)
+        qos_thresholds=','.join(thresholds),
     )
     total_stats = queue_stats['items'][-1]
 
@@ -98,5 +100,7 @@ def then_contact_center_qos_stats_for_queue_1(context, queue_name):
 
         msg = f'qos {expected["qos_threshold"]}: expected {expected["abandoned"]}, got {actual["abandoned"]} abandoned calls'
         assert actual['abandoned'] == expected['abandoned'], msg
-        msg = f'qos {expected["qos_threshold"]}: expected {expected["answered"]}, got {actual["answered"]} answered calls'
+        msg = (
+            f'qos {expected["qos_threshold"]}: expected {expected["answered"]}, got {actual["answered"]} answered calls'
+        )
         assert actual['answered'] == expected['answered'], msg

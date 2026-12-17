@@ -31,6 +31,12 @@ Feature: Scenarios to test
     Then I assert something
 ```
 
+## Python files
+
+* only step decorators and their functions can use the 120 characters that black
+  allows; wrap other code at 88 and keep a trailing comma so that black does not
+  join it back
+
 ## Helper files
 
 You should write helper files if:

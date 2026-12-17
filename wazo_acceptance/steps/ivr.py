@@ -1,4 +1,4 @@
-# Copyright 2019-2025 The Wazo Authors  (see the AUTHORS file)
+# Copyright 2019-2026 The Wazo Authors  (see the AUTHORS file)
 # SPDX-License-Identifier: GPL-3.0-or-later
 
 from behave import given
@@ -17,7 +17,10 @@ def given_the_ivr_choices_are(context, name):
     for row in context.table:
         if row['destination_type'] == 'user':
             firstname, lastname = row['destination_arg'].split(' ', 1)
-            confd_user = context.helpers.confd_user.get_by(firstname=firstname, lastname=lastname)
+            confd_user = context.helpers.confd_user.get_by(
+                firstname=firstname,
+                lastname=lastname,
+            )
             destination = {
                 'type': 'user',
                 'user_id': confd_user['id'],
@@ -25,7 +28,9 @@ def given_the_ivr_choices_are(context, name):
         elif row['destination_type'] == 'none':
             destination = {'type': 'none'}
         else:
-            raise AssertionError('unknown destination type {}'.format(row['destination_type']))
+            raise AssertionError(
+                'unknown destination type {}'.format(row['destination_type']),
+            )
         choices.append({'exten': row['exten'], 'destination': destination})
 
     ivr = context.helpers.ivr.get_by(name=name)

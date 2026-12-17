@@ -37,7 +37,7 @@ def given_there_are_backup_files(context):
         context.remote_sysutils.send_command(['touch', file_])
         context.add_cleanup(
             context.remote_sysutils.send_command,
-            ['rm', '-f', f'{file_}']
+            ['rm', '-f', f'{file_}'],
         )
 
 
@@ -49,7 +49,7 @@ def then_backup_files_successfully_rotated(context):
     ]
 
     context.remote_sysutils.send_command(
-        ['/usr/sbin/logrotate', '-f', '/etc/logrotate.d/wazo-backup']
+        ['/usr/sbin/logrotate', '-f', '/etc/logrotate.d/wazo-backup'],
     )
 
     expected_files = [file_.format(num='1') for file_ in rotated_files]
@@ -58,11 +58,11 @@ def then_backup_files_successfully_rotated(context):
         assert context.remote_sysutils.path_exists(expected_file)
         context.add_cleanup(
             context.remote_sysutils.send_command,
-            ['rm', '-f', f'{expected_file}']
+            ['rm', '-f', f'{expected_file}'],
         )
 
     context.remote_sysutils.send_command(
-        ['/usr/sbin/logrotate', '-f', '/etc/logrotate.d/wazo-backup']
+        ['/usr/sbin/logrotate', '-f', '/etc/logrotate.d/wazo-backup'],
     )
 
     expected_files = [file_.format(num='2') for file_ in rotated_files]
@@ -70,7 +70,7 @@ def then_backup_files_successfully_rotated(context):
         assert context.remote_sysutils.path_exists(expected_file)
         context.add_cleanup(
             context.remote_sysutils.send_command,
-            ['rm', '-f', f'{expected_file}']
+            ['rm', '-f', f'{expected_file}'],
         )
 
 

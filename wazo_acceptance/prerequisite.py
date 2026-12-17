@@ -167,7 +167,8 @@ def _configure_auth_users(context):
 def _auth_user_exists(context, username):
     cmd = [
         'wazo-auth-cli',
-        '--config', '/root/.config/wazo-auth-cli',
+        '--config',
+        '/root/.config/wazo-auth-cli',
         'user',
         'show',
         username,
@@ -179,11 +180,14 @@ def _auth_user_exists(context, username):
 def _create_auth_user(context, username, password, acl):
     cmd = [
         'wazo-auth-cli',
-        '--config', '/root/.config/wazo-auth-cli',
+        '--config',
+        '/root/.config/wazo-auth-cli',
         'user',
         'create',
-        '--password', password,
-        '--purpose', 'external_api',
+        '--password',
+        password,
+        '--purpose',
+        'external_api',
         username,
     ]
     user_uuid = context.ssh_client.out_call(cmd).strip()
@@ -195,7 +199,8 @@ def _create_auth_user(context, username, password, acl):
 
     cmd = [
         'wazo-auth-cli',
-        '--config', '/root/.config/wazo-auth-cli',
+        '--config',
+        '/root/.config/wazo-auth-cli',
         'policy',
         'create',
         f'{username}-policy',
@@ -205,10 +210,12 @@ def _create_auth_user(context, username, password, acl):
 
     cmd = [
         'wazo-auth-cli',
-        '--config', '/root/.config/wazo-auth-cli',
+        '--config',
+        '/root/.config/wazo-auth-cli',
         'user',
         'add',
-        '--policy', policy_uuid,
+        '--policy',
+        policy_uuid,
         user_uuid,
     ]
     context.ssh_client.check_call(cmd)
@@ -226,12 +233,23 @@ def _configure_default_tenant(context):
 
 
 def _add_line_to_remote_file(context, line_text, file_name):
-    command = ['grep', '-F', f'"{line_text}"', file_name, '||', f'$(echo "{line_text}" >> {file_name})']
+    command = [
+        'grep',
+        '-F',
+        f'"{line_text}"',
+        file_name,
+        '||',
+        f'$(echo "{line_text}" >> {file_name})',
+    ]
     context.ssh_client.check_call(command)
 
 
 def _allow_agid_listen_on_all_interfaces(context):
-    _add_line_to_remote_file(context, 'listen_address: 0.0.0.0', '/etc/wazo-agid/conf.d/acceptance.yml')
+    _add_line_to_remote_file(
+        context,
+        'listen_address: 0.0.0.0',
+        '/etc/wazo-agid/conf.d/acceptance.yml',
+    )
 
 
 def _install_packages(context, packages):
@@ -241,10 +259,18 @@ def _install_packages(context, packages):
 
 
 def _install_chan_test(context):
-    _install_packages(context, ['make', 'asterisk-dev', 'gcc', 'libc6-dev', 'libssl-dev'])
+    _install_packages(
+        context,
+        ['make', 'asterisk-dev', 'gcc', 'libc6-dev', 'libssl-dev'],
+    )
     command = ['rm', '-rf', '/usr/src/chan-test-master', '/usr/src/chan-test.zip']
     context.ssh_client.check_call(command)
-    command = ['wget', 'https://github.com/wazo-platform/chan-test/archive/master.zip', '-O', '/usr/src/chan-test.zip']
+    command = [
+        'wget',
+        'https://github.com/wazo-platform/chan-test/archive/master.zip',
+        '-O',
+        '/usr/src/chan-test.zip',
+    ]
     context.ssh_client.check_call(command)
     command = ['unzip', '-d', '/usr/src', '/usr/src/chan-test.zip']
     context.ssh_client.check_call(command)
@@ -257,35 +283,64 @@ def _install_chan_test(context):
 def _install_crash_test(context):
     copy_asset_to_server_permanently(context, 'wazo-crash-test.c', '/usr/src')
     _install_packages(context, ['gcc'])
-    command = ['gcc', '-o', '/usr/local/bin/wazo-crash-test', '/usr/src/wazo-crash-test.c']
+    command = [
+        'gcc',
+        '-o',
+        '/usr/local/bin/wazo-crash-test',
+        '/usr/src/wazo-crash-test.c',
+    ]
     context.ssh_client.check_call(command)
 
 
 def _install_queue_log_helpers(context):
-    copy_asset_to_server_permanently(context, 'queue-log-clear-one-queue.sh', '/usr/local/bin')
-    copy_asset_to_server_permanently(context, 'queue-log-count-queue-events.sh', '/usr/local/bin')
-    copy_asset_to_server_permanently(context, 'queue-log-clear-one-agent.sh', '/usr/local/bin')
-    copy_asset_to_server_permanently(context, 'queue-log-count-agent-events.sh', '/usr/local/bin')
-    copy_asset_to_server_permanently(context, 'queue-log-insert-corrupt-entries.sh', '/usr/local/bin')
+    copy_asset_to_server_permanently(
+        context,
+        'queue-log-clear-one-queue.sh',
+        '/usr/local/bin',
+    )
+    copy_asset_to_server_permanently(
+        context,
+        'queue-log-count-queue-events.sh',
+        '/usr/local/bin',
+    )
+    copy_asset_to_server_permanently(
+        context,
+        'queue-log-clear-one-agent.sh',
+        '/usr/local/bin',
+    )
+    copy_asset_to_server_permanently(
+        context,
+        'queue-log-count-agent-events.sh',
+        '/usr/local/bin',
+    )
+    copy_asset_to_server_permanently(
+        context,
+        'queue-log-insert-corrupt-entries.sh',
+        '/usr/local/bin',
+    )
 
 
 def _configure_nat(context):
     external_ip = context.wazo_config['nat']['external_ip']
     local_net = context.wazo_config['nat']['local_net']
     if not external_ip or not local_net:
-        logger.debug('Skipping NAT configuration: Missing "external_ip" or "local_net" setting')
+        logger.debug(
+            'Skipping NAT configuration: Missing "external_ip" or "local_net" setting',
+        )
         return
 
     transport_udp = context.helpers.sip_transport.get_by(name='transport-udp')
     context.helpers.sip_transport.update_options(
-        transport_udp, 'external_media_address', external_ip
+        transport_udp,
+        'external_media_address',
+        external_ip,
     )
     context.helpers.sip_transport.update_options(
-        transport_udp, 'external_signaling_address', external_ip
+        transport_udp,
+        'external_signaling_address',
+        external_ip,
     )
-    context.helpers.sip_transport.update_options(
-        transport_udp, 'local_net', local_net
-    )
+    context.helpers.sip_transport.update_options(transport_udp, 'local_net', local_net)
     context.helpers.sip_transport.update(transport_udp)
 
 
@@ -306,7 +361,11 @@ def _configure_postgresql_debug(context):
 
 
 def _allow_ari_listen_on_all_interfaces(context):
-    copy_asset_to_server_permanently(context, '02-ari-listen-all.conf', '/etc/asterisk/http.d')
+    copy_asset_to_server_permanently(
+        context,
+        '02-ari-listen-all.conf',
+        '/etc/asterisk/http.d',
+    )
     context.helpers.asterisk.send_to_asterisk_cli('module reload http')
 
 
@@ -317,7 +376,12 @@ def _enable_wazo_services_debug(context):
             debug_content = 'general: {verbose: true}'
         else:
             debug_content = 'debug: true'
-        command = ['echo', debug_content, '>', f'/etc/{service}/conf.d/wazo-acceptance-debug.yml']
+        command = [
+            'echo',
+            debug_content,
+            '>',
+            f'/etc/{service}/conf.d/wazo-acceptance-debug.yml',
+        ]
         context.ssh_client.check_call(command)
         service_is_running = context.remote_sysutils.is_process_running(service)
         if service_is_running:

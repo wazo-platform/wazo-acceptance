@@ -1,4 +1,4 @@
-# Copyright 2019-2023 The Wazo Authors  (see the AUTHORS file)
+# Copyright 2019-2026 The Wazo Authors  (see the AUTHORS file)
 # SPDX-License-Identifier: GPL-3.0-or-later
 
 from behave import given
@@ -6,7 +6,10 @@ from behave import given
 
 @given('there is an incall "{exten}@{exten_context}" to the user "{firstname} {lastname}"')
 def given_there_is_an_incall_to_the_user(context, exten, exten_context, firstname, lastname):
-    confd_user = context.helpers.confd_user.get_by(firstname=firstname, lastname=lastname)
+    confd_user = context.helpers.confd_user.get_by(
+        firstname=firstname,
+        lastname=lastname,
+    )
 
     body = {'destination': {'type': 'user', 'user_id': confd_user['id']}}
     incall = context.helpers.incall.create(body)
@@ -89,7 +92,7 @@ def given_there_is_an_incall_to_the_application(context, exten, exten_context, a
         'destination': {
             'type': 'application',
             'application': 'custom',
-            'application_uuid': application['uuid']
+            'application_uuid': application['uuid'],
         }
     }
     incall = context.helpers.incall.create(body)
@@ -106,10 +109,7 @@ def given_there_is_an_incall_to_the_switchboard(context, exten, exten_context, n
     switchboard = context.helpers.switchboard.get_by(name=name)
 
     body = {
-        'destination': {
-            'type': 'switchboard',
-            'switchboard_uuid': switchboard['uuid']
-        }
+        'destination': {'type': 'switchboard', 'switchboard_uuid': switchboard['uuid']},
     }
     incall = context.helpers.incall.create(body)
 

@@ -12,13 +12,17 @@ from wazo_test_helpers import until
 def given_no_hour_change_in_next_1_seconds(context, seconds):
     seconds = int(seconds)
     now = datetime.now()
-    delta_until_next_hour = timedelta(hours=1) - timedelta(minutes=now.minute, seconds=now.second)
+    delta_until_next_hour = timedelta(hours=1) - timedelta(
+        minutes=now.minute,
+        seconds=now.second,
+    )
     if delta_until_next_hour.total_seconds() < seconds:
         time.sleep(seconds)
 
 
 @when('I wait until the call with caller ID name "{cid_name}" is over')
 def when_i_wait_until_call_with_caller_id_name_to_be_over(context, cid_name):
+
     def call_is_up():
         call = context.helpers.call.find_by(caller_id_name=cid_name)
         return call is not None

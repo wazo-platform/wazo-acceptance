@@ -1,4 +1,4 @@
-# Copyright 2019-2023 The Wazo Authors  (see the AUTHORS file)
+# Copyright 2019-2026 The Wazo Authors  (see the AUTHORS file)
 # SPDX-License-Identifier: GPL-3.0-or-later
 
 
@@ -15,7 +15,9 @@ class ExtensionFeature:
         return user
 
     def _find_by(self, **kwargs):
-        extensions_features = self._confd_client.extensions_features.list(**kwargs)['items']
+        extensions_features = self._confd_client.extensions_features.list(
+            **kwargs,
+        )['items']
         for extension in extensions_features:
             return extension
 
@@ -28,7 +30,10 @@ class ExtensionFeature:
         with self._context.helpers.bus.wait_for_asterisk_reload(dialplan=True):
             self._confd_client.extensions_features.update(new_feature)
 
-        self._context.add_cleanup(self._confd_client.extensions_features.update, old_feature)
+        self._context.add_cleanup(
+            self._confd_client.extensions_features.update,
+            old_feature,
+        )
 
     def enable(self, feature_name, extension=None):
         feature = {

@@ -1,4 +1,4 @@
-# Copyright 2021-2023 The Wazo Authors  (see the AUTHORS file)
+# Copyright 2021-2026 The Wazo Authors  (see the AUTHORS file)
 # SPDX-License-Identifier: GPL-3.0-or-later
 
 
@@ -36,7 +36,9 @@ class Switchboard:
         calls = self._calld_client.switchboards.list_queued_calls(uuid)['items']
         call = self._find_call_by(calls, **kwargs)
         if not call:
-            raise Exception(f'Queued call from switchboard "{uuid}" not found: {kwargs}')
+            raise Exception(
+                f'Queued call from switchboard "{uuid}" not found: {kwargs}',
+            )
         return call
 
     def _find_call_by(self, calls, **kwargs):

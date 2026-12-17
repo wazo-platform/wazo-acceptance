@@ -1,4 +1,4 @@
-# Copyright 2015-2025 The Wazo Authors  (see the AUTHORS file)
+# Copyright 2015-2026 The Wazo Authors  (see the AUTHORS file)
 # SPDX-License-Identifier: GPL-3.0-or-later
 
 import logging
@@ -28,6 +28,12 @@ def setup_logging(log_file, debug_config):
 
 def logcall(func):
     def decorated(*args, **kwargs):
-        loggers['wazo_acceptance'].debug("calling %s(%s, %s)", func.__name__, args, kwargs)
+        loggers['wazo_acceptance'].debug(
+            "calling %s(%s, %s)",
+            func.__name__,
+            args,
+            kwargs,
+        )
         func(*args, **kwargs)
+
     return decorated

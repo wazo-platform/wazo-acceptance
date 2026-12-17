@@ -1,4 +1,4 @@
-# Copyright 2019-2023 The Wazo Authors  (see the AUTHORS file)
+# Copyright 2019-2026 The Wazo Authors  (see the AUTHORS file)
 # SPDX-License-Identifier: GPL-3.0-or-later
 
 
@@ -14,7 +14,10 @@ class EndpointSIP:
         return sip
 
     def update(self, body):
-        with self._context.helpers.bus.wait_for_asterisk_reload(dialplan=True, pjsip=True):
+        with self._context.helpers.bus.wait_for_asterisk_reload(
+            dialplan=True,
+            pjsip=True,
+        ):
             self._confd_client.endpoints_sip.update(body)
 
     def get_auth_option(self, endpoint_sip, wanted_option):

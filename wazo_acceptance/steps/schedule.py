@@ -21,16 +21,14 @@ def _table_to_body(context, name, timezone, table, destination=None):
         'timezone': timezone,
         'open_periods': [],
         'exceptional_periods': [],
-        'closed_destination': {
-            'type': 'none'
-        },
+        'closed_destination': {'type': 'none'},
     }
     if destination:
         schedule['closed_destination'] = destination
 
-    context.table.require_columns([
-        'periods', 'months', 'month_days', 'week_days', 'hours_start', 'hours_end'
-    ])
+    context.table.require_columns(
+        ['periods', 'months', 'month_days', 'week_days', 'hours_start', 'hours_end'],
+    )
     for row in table:
         time = row.as_dict()
 
@@ -40,12 +38,15 @@ def _table_to_body(context, name, timezone, table, destination=None):
             'month_days': _expand_number_ranges(time['month_days']),
             'months': _expand_number_ranges(time['months']),
             'week_days': _expand_number_ranges(time['week_days']),
-            'destination': {'type': 'none'}
+            'destination': {'type': 'none'},
         }
 
         if time.get('destination_user'):
             firstname, lastname = time['destination_user'].split(" ")
-            confd_user = context.helpers.confd_user.get_by(firstname=firstname, lastname=lastname)
+            confd_user = context.helpers.confd_user.get_by(
+                firstname=firstname,
+                lastname=lastname,
+            )
             period['destination'] = {'type': 'user', 'user_id': confd_user['id']}
 
         schedule["%s_periods" % time['periods']].append(period)
@@ -55,14 +56,21 @@ def _table_to_body(context, name, timezone, table, destination=None):
 
 @given('I have a schedule "{name}" in "{timezone}" with the following schedules:')
 def given_i_have_a_schedule_in_timezone_with_the_following_schedules(context, name, timezone):
-    context.helpers.schedule.create(_table_to_body(context, name, timezone, context.table))
+    context.helpers.schedule.create(
+        _table_to_body(context, name, timezone, context.table),
+    )
 
 
 @given('I have a schedule "{name}" in "{timezone}" with the following schedules towards user "{firstname} {lastname}":')
 def given_i_have_a_schedule_in_timezone_towards_a_user(context, name, timezone, firstname, lastname):
-    confd_user = context.helpers.confd_user.get_by(firstname=firstname, lastname=lastname)
+    confd_user = context.helpers.confd_user.get_by(
+        firstname=firstname,
+        lastname=lastname,
+    )
     destination = {'type': 'user', 'user_id': confd_user['id']}
-    context.helpers.schedule.create(_table_to_body(context, name, timezone, context.table, destination))
+    context.helpers.schedule.create(
+        _table_to_body(context, name, timezone, context.table, destination),
+    )
 
 
 @given('I have a schedule "{name}" associated to incall "{exten}@{exten_context}"')

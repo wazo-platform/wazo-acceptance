@@ -1,4 +1,4 @@
-# Copyright 2019-2022 The Wazo Authors  (see the AUTHORS file)
+# Copyright 2019-2026 The Wazo Authors  (see the AUTHORS file)
 # SPDX-License-Identifier: GPL-3.0-or-later
 
 
@@ -22,5 +22,5 @@ class ParkingLot:
         self._context.confd_client.parking_lots(parking_lot).add_extension(extension)
         self._context.add_cleanup(
             self._confd_client.parking_lots(parking_lot).remove_extension,
-            extension
+            extension,
         )
